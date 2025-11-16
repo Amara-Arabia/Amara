@@ -51,7 +51,7 @@ async function FeaturedPosts() {
               key={post.slug}
               className="relative flex flex-col rounded-3xl bg-white p-2 shadow-md ring-1 shadow-black/5 ring-black/5"
             >
-              {post.mainImage && (
+              {post.mainImage?.asset && (
                 <img
                   alt={post.mainImage.alt || ''}
                   src={image(post.mainImage).size(1170, 780).url()}

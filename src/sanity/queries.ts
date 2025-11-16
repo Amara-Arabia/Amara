@@ -4,7 +4,7 @@ import { sanityFetch } from './client'
 const TOTAL_POSTS_QUERY = defineQuery(/* groq */ `count(*[
   _type == "post"
   && defined(slug.current)
-  && select(defined($category) => $category in categories[]->slug.current, true)
+  && ($category == null || $category in categories[]->slug.current)
 ])`)
 
 export async function getPostsCount(category?: string) {
@@ -17,7 +17,7 @@ export async function getPostsCount(category?: string) {
 const POSTS_QUERY = defineQuery(/* groq */ `*[
   _type == "post"
   && defined(slug.current)
-  && select(defined($category) => $category in categories[]->slug.current, true)
+  && ($category == null || $category in categories[]->slug.current)
 ]|order(isFeatured desc, publishedAt desc)[$startIndex...$endIndex]{
   title,
   "slug": slug.current,

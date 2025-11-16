@@ -200,7 +200,7 @@ function Requirements() {
     <Container className="mt-24">
       <Subheading>Requirements</Subheading>
       <Heading as="h2" className="mt-2">
-        What you'll need to get started.
+        What you&apos;ll need to get started.
       </Heading>
       <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
         {requirements.map((req) => (

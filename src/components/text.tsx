@@ -19,7 +19,7 @@ export function Heading({
       data-dark={dark ? 'true' : undefined}
       className={clsx(
         className,
-        'text-4xl font-medium tracking-tighter text-pretty text-gray-950 data-dark:text-white sm:text-6xl',
+        'font-display text-4xl font-medium tracking-tighter text-pretty text-[#591306] data-dark:text-white sm:text-6xl',
       )}
     />
   )

@@ -69,7 +69,7 @@ export default async function BlogPost({
             <li aria-hidden="true">
               <ChevronRightIcon className="size-4 align-middle text-gray-400" />
             </li>
-            <li className="truncate max-w-[60vw] text-gray-500" title={post.title}>
+            <li className="truncate max-w-[60vw] text-gray-500" title={post.title ?? undefined}>
               {post.title}
             </li>
           </ol>
@@ -112,7 +112,7 @@ export default async function BlogPost({
           </div>
           <div className="text-gray-700 xl:pr-6">
             <div className="max-w-2xl xl:mx-auto">
-              {post.mainImage && (
+              {post.mainImage?.asset && (
                 <img
                   alt={post.mainImage.alt || ''}
                   src={image(post.mainImage).size(2016, 1344).url()}
@@ -168,13 +168,14 @@ export default async function BlogPost({
                       ),
                     },
                     types: {
-                      image: ({ value }) => (
-                        <img
-                          alt={value.alt || ''}
-                          src={image(value).width(2000).url()}
-                          className="w-full rounded-2xl"
-                        />
-                      ),
+                      image: ({ value }) =>
+                        value?.asset ? (
+                          <img
+                            alt={value.alt || ''}
+                            src={image(value).width(2000).url()}
+                            className="w-full rounded-2xl"
+                          />
+                        ) : null,
                       separator: ({ value }) => {
                         switch (value.style) {
                           case 'line':

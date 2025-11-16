@@ -16,11 +16,19 @@ import { Link } from './link'
 import { Logo } from './logo'
 import { PlusGrid, PlusGridItem, PlusGridRow } from './plus-grid'
 
+type MobileLink = {
+  href: string
+  label: string
+  isHeader?: boolean
+  isSubItem?: boolean
+}
+
 const navigationItems = [
   
   { href: '/company', label: 'Our Services' },
   { href: '/pricing', label: 'Our Fees' },
   { href: '/blog', label: 'Learn More' },
+  { href: '/company#about', label: 'About Us' },
   { 
     label: 'Resources',
     dropdown: [
@@ -29,7 +37,6 @@ const navigationItems = [
       { href: '/faq', label: 'FAQ' },
     ]
   },
-  { href: '/company#about', label: 'About Us' },
   
 ]
 
@@ -96,18 +103,18 @@ function MobileNavButton() {
 }
 
 function MobileNav({ isLocalhost }: { isLocalhost: boolean }) {
-  const allLinks = navigationItems.flatMap((item) => {
+  const allLinks: MobileLink[] = navigationItems.flatMap((item) => {
     if (item.dropdown) {
       return [
         { href: '#', label: item.label, isHeader: true },
-        ...item.dropdown.map(dropdownItem => ({ ...dropdownItem, isSubItem: true }))
+        ...item.dropdown.map((dropdownItem) => ({ ...dropdownItem, isSubItem: true })),
       ]
     }
     return [{ href: item.href!, label: item.label }]
   })
 
   if (isLocalhost) {
-    allLinks.push({ href: '/studio', label: 'Studio' } as any)
+    allLinks.push({ href: '/studio', label: 'Studio' })
   }
 
   return (
