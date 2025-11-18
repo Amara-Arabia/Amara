@@ -5,6 +5,7 @@ import { LogoCloud } from '@/components/logo-cloud'
 import { PricingSection } from '@/components/pricing-section'
 import { Testimonials } from '@/components/testimonials'
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 
 export const metadata: Metadata = {
   description:
@@ -20,7 +21,9 @@ export default function Home() {
           <LogoCloud />
         </Container>
         <Testimonials />
-        <PricingSection />
+        <Suspense fallback={<div />}>
+          <PricingSection />
+        </Suspense>
       </main>
     
       <Footer />
