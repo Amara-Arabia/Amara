@@ -13,13 +13,18 @@ export function Heading({
   dark = false,
   ...props
 }: HeadingProps) {
+  const isH3 = Element === 'h3'
+  
   return (
     <Element
       {...props}
       data-dark={dark ? 'true' : undefined}
       className={clsx(
         className,
-        'font-display text-4xl font-medium tracking-tighter text-pretty text-[#591306] data-dark:text-white sm:text-6xl',
+        'font-display text-4xl font-medium tracking-tighter text-pretty sm:text-6xl',
+        isH3
+          ? 'bg-linear-to-r from-[#AF8B60] from-28% via-[#E4D0A7] via-70% to-[#876542] bg-clip-text text-transparent'
+          : 'text-[#A51C30] data-dark:text-white',
       )}
     />
   )

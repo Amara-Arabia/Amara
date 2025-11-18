@@ -52,7 +52,7 @@ function Sitemap() {
   return (
     <>
       <div>
-        <SitemapHeading>Services</SitemapHeading>
+        <SitemapHeading>Resources</SitemapHeading>
         <SitemapLinks>
           <SitemapLink href="/#services">Company Setup</SitemapLink>
           <SitemapLink href="/#services">Residency & Visas</SitemapLink>
@@ -124,10 +124,11 @@ function Copyright() {
   return (
     <div className="text-sm/6 text-gray-950 max-w-lg">
       <p className="mb-2">
-      Amara is operated by Johansen Holdings Limited, Masdar Free Zone, Abu Dhabi, United Arab Emirates.
+     
       </p>
       <p className="mb-2 text-xs text-gray-600">
         We coordinate licensed third-party specialists. We do not provide legal, tax, financial, or immigration advice; we facilitate access.
+        Amara is operated by Johansen Holdings Limited, Masdar Free Zone, Abu Dhabi, United Arab Emirates. License MC 14076.
       </p>
       <p>&copy; {new Date().getFullYear()} Johansen Holdings Limited. All rights reserved.</p>
     </div>

@@ -15,6 +15,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import useMeasure, { type RectReadOnly } from 'react-use-measure'
 import { Container } from './container'
 import { Link } from './link'
+import { GradientCrimson } from './gradient'
 import { Heading, Subheading } from './text'
 
 const testimonials = [
@@ -125,7 +126,7 @@ function TestimonialCard({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 rounded-3xl bg-linear-to-t from-black from-[calc(7/16*100%)] ring-1 ring-gray-950/10 ring-inset sm:from-25%"
+        className="absolute inset-0 rounded-3xl ring-1 ring-gray-950/10 ring-inset testimonial-gradient"
       />
       <figure className="relative p-10">
         <blockquote>
@@ -142,7 +143,7 @@ function TestimonialCard({
         <figcaption className="mt-6 border-t border-white/20 pt-6">
           <p className="text-sm/6 font-medium text-white">{name}</p>
           <p className="text-sm/6 font-medium">
-            <span className="bg-linear-to-r from-[#fff1be] from-28% via-[#ee87cb] via-70% to-[#b060ff] bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-[#E4D0A7] from-28% via-[#876542] via-70% to-[#AF8B60] bg-clip-text text-transparent">
               {title}
             </span>
           </p>
@@ -162,7 +163,7 @@ function CallToAction() {
       <div className="mt-2">
         <Link
           href="#"
-          className="inline-flex items-center gap-2 text-sm/6 font-medium text-pink-600"
+          className="inline-flex items-center gap-2 text-sm/6 font-medium text-[#876542]"
         >
           Get started
           <ArrowLongRightIcon className="size-5" />

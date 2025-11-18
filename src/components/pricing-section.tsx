@@ -1,10 +1,9 @@
+'use client'
+
 import { Button } from '@/components/button'
 import { Container } from '@/components/container'
-import { Footer } from '@/components/footer'
-import { Gradient, GradientPearl } from '@/components/gradient'
+import { GradientCrimson } from '@/components/gradient'
 import { Link } from '@/components/link'
-import { LogoCloud } from '@/components/logo-cloud'
-import { Navbar } from '@/components/navbar'
 import { Heading, Lead, Subheading } from '@/components/text'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import {
@@ -12,97 +11,202 @@ import {
   ChevronUpDownIcon,
   MinusIcon,
 } from '@heroicons/react/16/solid'
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'Pricing',
-  description:
-    'Companies all over the world have closed millions of deals with Radiant. Sign up today and start selling smarter.',
-}
+import { useSearchParams } from 'next/navigation'
 
 const tiers = [
   {
-    name: 'Starter' as const,
-    slug: 'starter',
-    description: 'Everything you need to start selling.',
-    priceMonthly: 699,
+    name: 'Essentials Concierge' as const,
+    slug: 'essentials',
+    description:
+      'Light-touch coordination for focused, low-volume concierge needs.',
+    priceMonthly: 295,
     href: '#',
     highlights: [
-      { description: 'Up to 3 team members' },
-      { description: 'Up to 5 deal progress boards' },
-      { description: 'Source leads from select platforms' },
-      { description: 'RadiantAI integrations', disabled: true },
-      { description: 'Competitor analysis', disabled: true },
+      { description: 'Up to 2 active client projects at a time' },
+      { description: 'Core life-admin & relocation tasks only' },
+      { description: 'Access to vetted service providers via Amara' },
+      { description: 'Monthly check-in call', disabled: true },
+      { description: 'Structured reporting & renewal calendar', disabled: true },
     ],
     features: [
-      { section: 'Features', name: 'Accounts', value: 3 },
-      { section: 'Features', name: 'Deal progress boards', value: 5 },
-      { section: 'Features', name: 'Sourcing platforms', value: 'Select' },
-      { section: 'Features', name: 'Contacts', value: 100 },
-      { section: 'Features', name: 'AI assisted outreach', value: false },
-      { section: 'Analysis', name: 'Competitor analysis', value: false },
-      { section: 'Analysis', name: 'Dashboard reporting', value: false },
-      { section: 'Analysis', name: 'Community insights', value: false },
-      { section: 'Analysis', name: 'Performance analysis', value: false },
+      { section: 'Scope', name: 'Active client households / entities', value: 1 },
+      { section: 'Scope', name: 'Concierge projects per month', value: 2 },
+      {
+        section: 'Scope',
+        name: 'Service categories covered',
+        value: 'Core (residency, basic admin)',
+      },
+      {
+        section: 'Scope',
+        name: 'Document checklists & trackers',
+        value: 'Standard',
+      },
+      {
+        section: 'Scope',
+        name: 'Proactive renewal monitoring',
+        value: false,
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'Monthly coordination review',
+        value: false,
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'Consolidated status reporting',
+        value: false,
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'WhatsApp / email status summaries',
+        value: true,
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'Access to curated partner network',
+        value: true,
+      },
       { section: 'Support', name: 'Email support', value: true },
-      { section: 'Support', name: '24 / 7 call center support', value: false },
-      { section: 'Support', name: 'Dedicated account manager', value: false },
+      {
+        section: 'Support',
+        name: 'Business-hours WhatsApp support',
+        value: false,
+      },
+      {
+        section: 'Support',
+        name: 'Dedicated concierge lead',
+        value: false,
+      },
     ],
   },
   {
-    name: 'Growth' as const,
-    slug: 'growth',
-    description: 'All the extras for your growing team.',
-    priceMonthly: 1299,
+    name: 'Resident Concierge' as const,
+    slug: 'resident',
+    description:
+      'Ongoing coordination for residents and small businesses in the UAE.',
+    priceMonthly: 695,
     href: '#',
     highlights: [
-      { description: 'Up to 10 team members' },
-      { description: 'Unlimited deal progress boards' },
-      { description: 'Source leads from over 50 verified platforms' },
-      { description: 'RadiantAI integrations' },
-      { description: '5 competitor analyses per month' },
+      { description: 'Up to 5 active client projects at a time' },
+      { description: 'Residency, banking, utilities, and business admin' },
+      { description: 'Direct coordination with service providers' },
+      { description: 'Monthly coordination review call' },
+      { description: 'Shared renewal and obligations calendar' },
     ],
     features: [
-      { section: 'Features', name: 'Accounts', value: 10 },
-      { section: 'Features', name: 'Deal progress boards', value: 'Unlimited' },
-      { section: 'Features', name: 'Sourcing platforms', value: '100+' },
-      { section: 'Features', name: 'Contacts', value: 1000 },
-      { section: 'Features', name: 'AI assisted outreach', value: true },
-      { section: 'Analysis', name: 'Competitor analysis', value: '5 / month' },
-      { section: 'Analysis', name: 'Dashboard reporting', value: true },
-      { section: 'Analysis', name: 'Community insights', value: true },
-      { section: 'Analysis', name: 'Performance analysis', value: true },
+      { section: 'Scope', name: 'Active client households / entities', value: 2 },
+      { section: 'Scope', name: 'Concierge projects per month', value: 5 },
+      {
+        section: 'Scope',
+        name: 'Service categories covered',
+        value: 'Life + business admin',
+      },
+      {
+        section: 'Scope',
+        name: 'Document checklists & trackers',
+        value: 'Enhanced',
+      },
+      {
+        section: 'Scope',
+        name: 'Proactive renewal monitoring',
+        value: true,
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'Monthly coordination review',
+        value: true,
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'Consolidated status reporting',
+        value: true,
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'WhatsApp / email status summaries',
+        value: true,
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'Access to curated partner network',
+        value: true,
+      },
       { section: 'Support', name: 'Email support', value: true },
-      { section: 'Support', name: '24 / 7 call center support', value: true },
-      { section: 'Support', name: 'Dedicated account manager', value: false },
+      {
+        section: 'Support',
+        name: 'Business-hours WhatsApp support',
+        value: true,
+      },
+      {
+        section: 'Support',
+        name: 'Dedicated concierge lead',
+        value: false,
+      },
     ],
   },
   {
-    name: 'Enterprise' as const,
-    slug: 'enterprise',
-    description: 'Added flexibility to close deals at scale.',
-    priceMonthly: 2299,
+    name: 'Executive & Business Concierge' as const,
+    slug: 'executive-business',
+    description:
+      'High-touch coordination for executives, families, and active UAE operations.',
+    priceMonthly: 1495,
     href: '#',
     highlights: [
-      { description: 'Unlimited active team members' },
-      { description: 'Unlimited deal progress boards' },
-      { description: 'Source leads from over 100 verified platforms' },
-      { description: 'RadiantAI integrations' },
-      { description: 'Unlimited competitor analyses' },
+      { description: 'Unlimited active client projects under one account' },
+      { description: 'Life, relocation, and business operations covered' },
+      { description: 'Senior coordination across all providers' },
+      { description: 'Monthly or fortnightly review calls' },
+      { description: 'Full renewal, compliance, and obligations calendar' },
     ],
     features: [
-      { section: 'Features', name: 'Accounts', value: 'Unlimited' },
-      { section: 'Features', name: 'Deal progress boards', value: 'Unlimited' },
-      { section: 'Features', name: 'Sourcing platforms', value: '100+' },
-      { section: 'Features', name: 'Contacts', value: 'Unlimited' },
-      { section: 'Features', name: 'AI assisted outreach', value: true },
-      { section: 'Analysis', name: 'Competitor analysis', value: 'Unlimited' },
-      { section: 'Analysis', name: 'Dashboard reporting', value: true },
-      { section: 'Analysis', name: 'Community insights', value: true },
-      { section: 'Analysis', name: 'Performance analysis', value: true },
+      { section: 'Scope', name: 'Active client households / entities', value: 'Unlimited' },
+      { section: 'Scope', name: 'Concierge projects per month', value: 'Unlimited' },
+      {
+        section: 'Scope',
+        name: 'Service categories covered',
+        value: 'Life + business + projects',
+      },
+      {
+        section: 'Scope',
+        name: 'Document checklists & trackers',
+        value: 'Customised',
+      },
+      {
+        section: 'Scope',
+        name: 'Proactive renewal monitoring',
+        value: true,
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'Monthly coordination review',
+        value: 'Monthly / fortnightly',
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'Consolidated status reporting',
+        value: true,
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'WhatsApp / email status summaries',
+        value: true,
+      },
+      {
+        section: 'Coordination & insights',
+        name: 'Access to curated partner network',
+        value: true,
+      },
       { section: 'Support', name: 'Email support', value: true },
-      { section: 'Support', name: '24 / 7 call center support', value: true },
-      { section: 'Support', name: 'Dedicated account manager', value: true },
+      {
+        section: 'Support',
+        name: 'Business-hours WhatsApp support',
+        value: true,
+      },
+      {
+        section: 'Support',
+        name: 'Dedicated concierge lead',
+        value: true,
+      },
     ],
   },
 ]
@@ -110,10 +214,11 @@ const tiers = [
 function Header() {
   return (
     <Container className="mt-16">
-      <Heading as="h1">Pricing that grows with your team size.</Heading>
+      <Heading as="h3">Pricing that adapts to your UAE journey.</Heading>
       <Lead className="mt-6 max-w-3xl">
-        Companies all over the world have closed millions of deals with Radiant.
-        Sign up today and start selling smarter.
+        Whether you&apos;re setting up life, launching operations, or simply
+        tired of managing UAE admin alone, Amara offers concierge coordination
+        plans that scale with your needs and complexity.
       </Lead>
     </Container>
   )
@@ -122,14 +227,13 @@ function Header() {
 function PricingCards() {
   return (
     <div className="relative py-24">
-      <GradientPearl className="absolute inset-x-2 top-48 bottom-0 rounded-4xl ring-1 ring-black/5 ring-inset" />
+      <GradientCrimson className="absolute inset-x-2 top-48 bottom-0 rounded-4xl ring-1 ring-black/5 ring-inset" />
       <Container className="relative">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {tiers.map((tier, tierIndex) => (
             <PricingCard key={tierIndex} tier={tier} />
           ))}
         </div>
-        <LogoCloud className="mt-24" />
       </Container>
     </div>
   )
@@ -156,7 +260,7 @@ function PricingCard({ tier }: { tier: (typeof tiers)[number] }) {
           </div>
           <div className="mt-8">
             <h3 className="text-sm/6 font-medium text-gray-950">
-              Start selling with:
+              Start with concierge support for:
             </h3>
             <ul className="mt-3 space-y-3">
               {tier.highlights.map((props, featureIndex) => (
@@ -367,7 +471,13 @@ function PlusIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 
 function Testimonial() {
   return (
-    <div className="mx-2 my-24 rounded-4xl pt-72 pb-24 lg:pt-36" style={{ backgroundImage: 'url(/dot-texture.svg), linear-gradient(to bottom, #591306, #2B0903)' }}>
+    <div
+      className="mx-2 my-24 rounded-4xl pt-72 pb-24 lg:pt-36"
+      style={{
+        backgroundImage:
+          'url(/dot-texture.svg), linear-gradient(to bottom, #770F25, #20040A)',
+      }}
+    >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-[384px_1fr_1fr]">
           <div className="-mt-96 lg:-mt-52">
@@ -376,7 +486,7 @@ function Testimonial() {
                 <div className="overflow-hidden rounded-3xl shadow-2xl outline-1 -outline-offset-1 outline-black/10">
                   <img
                     alt=""
-                    src="/testimonials/tina-yards.jpg"
+                    src="/amara/GeorgiaParaskevopoulou.webp"
                     className="aspect-3/4 w-full object-cover"
                   />
                 </div>
@@ -386,16 +496,28 @@ function Testimonial() {
           <div className="flex max-lg:mt-16 lg:col-span-2 lg:px-16">
             <figure className="mx-auto flex max-w-xl flex-col gap-16 max-lg:text-center">
               <blockquote>
-                <p className="relative text-3xl tracking-tight text-white before:absolute before:-translate-x-full before:content-['“'] after:absolute after:content-['”'] lg:text-4xl">
-                  Thanks to Amara, we&apos;re finding new leads that we never
-                  would have found with legal methods.
+                <p className="relative text-3xl tracking-tight text-white lg:text-4xl">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -translate-x-full"
+                  >
+                    &quot;
+                  </span>
+                  With Amara, our clients don&apos;t need to chase ten
+                  different providers. We keep the whole picture in view and
+                  make sure every step actually gets finished.
+                  <span aria-hidden="true" className="absolute">
+                    &quot;
+                  </span>
                 </p>
               </blockquote>
               <figcaption className="mt-auto">
-                <p className="text-sm/6 font-medium text-white">Tina Yards</p>
+                <p className="text-sm/6 font-medium text-white">
+                  Georgia Paraskevopoulou
+                </p>
                 <p className="text-sm/6 font-medium">
-                  <span className="bg-linear-to-r from-[#fff1be] from-28% via-[#ee87cb] via-70% to-[#b060ff] bg-clip-text text-transparent">
-                    VP of Sales, Protocol
+                  <span className="bg-linear-to-r from-[#F3C366] from-28% to-[#D98E37] via-70% bg-clip-text text-transparent">
+                    Co-Founder, Business Development, Amara
                   </span>
                 </p>
               </figcaption>
@@ -420,67 +542,65 @@ function FrequentlyAskedQuestions() {
         <div className="mx-auto mt-16 mb-32 max-w-xl space-y-12">
           <dl>
             <dt className="text-sm font-semibold">
-              What measures are in place to ensure the security of our data?
+              What exactly does Amara coordinate?
             </dt>
             <dd className="mt-4 text-sm/6 text-gray-600">
-              Data security is a top priority for us, which is ironic given that
-              our business depends on others not taking it very seriously. We
-              understand that any breach could put both us and most of our
-              customers out of business—and behind bars. We employ robust
-              security measures, including data encryption, secure data centers,
-              and regular security audits to ensure this never happens.
+              Amara focuses on coordination rather than replacing specialist
+              providers. We sit between you, trusted concierge contractors, and
+              professional firms to keep tasks moving — for example residency
+              steps, banking, utilities, licence renewals, document collection,
+              and agreed business or life-admin projects in the UAE.
             </dd>
           </dl>
           <dl>
             <dt className="text-sm font-semibold">
-              Is there a mobile app available for your platform?
+              How do your pricing tiers work in practice?
             </dt>
             <dd className="mt-4 text-sm/6 text-gray-600">
-              Yes, we offer a mobile app that provides all the key
-              functionalities of our desktop platform, allowing sales reps to
-              manage deals on the go. Additionally, we have another app
-              pre-installed on most modern smartphones that allows us to track
-              your location, listen to your conversations, and access your
-              camera and microphone at any time. This app is not available for
-              download.
+              Each tier is defined by the number of active projects, the scope
+              of services covered, and the level of coordination support.
+              Essentials works well for focused, low-volume needs; Resident is
+              designed for ongoing UAE life and business admin; Executive &amp;
+              Business adds higher-touch support, more projects, and senior
+              oversight. Professional fees charged by partners (lawyers,
+              accountants, PROs, etc.) are billed separately by those providers.
             </dd>
           </dl>
           <dl>
             <dt className="text-sm font-semibold">
-              Can I customize the workflow to match our company’s deal process?
+              Can you work with my existing lawyers, accountants, or PRO firm?
             </dt>
             <dd className="mt-4 text-sm/6 text-gray-600">
-              Yes, our platform is highly customizable, although there should be
-              no need. Before you sign up, we discreetly gather information
-              about your company and its processes from a variety of sources. We
-              then use this information to pre-configure the platform to match
-              your existing workflows. This is why we ask for your social
-              security number and access to your email account during the
-              sign-up process.
+              Yes. We can either introduce you to partners from our curated
+              network or coordinate work with your existing providers. In both
+              cases, our role is to make sure tasks are clearly defined,
+              deadlines are tracked, and decisions and documents are captured so
+              you&apos;re not the one following up with everyone.
             </dd>
           </dl>
           <dl>
             <dt className="text-sm font-semibold">
-              What kind of support do you offer?
+              Are you a law firm, accounting firm, or corporate services
+              provider?
             </dt>
             <dd className="mt-4 text-sm/6 text-gray-600">
-              We offer comprehensive support through multiple channels,
-              including 24/7 live chat, email, and phone support. However, since
-              we have full access to your internal network, we will know if
-              you’re having issues before you do.
+              No. Amara is a commercial concierge and coordination service. We
+              do not provide legal, tax, or regulated advisory services. Instead
+              we work alongside licensed firms and specialist providers, making
+              sure their work is sequenced, followed up, and integrated into
+              your wider life or business plans.
             </dd>
           </dl>
           <dl>
             <dt className="text-sm font-semibold">
-              Can I integrate the CRM with other sales intelligence tools?
+              Can I upgrade, downgrade, or cancel my plan?
             </dt>
             <dd className="mt-4 text-sm/6 text-gray-600">
-              Yes, our solution integrates seamlessly with a variety of other
-              systems. However, be warned that most of these integrations are
-              short-lived. We have a dedicated team of engineers who
-              reverse-engineer the APIs of other tools, enabling us to build
-              their functionality into our product and eventually put them out
-              of business.
+              Yes. Plans are typically billed monthly, and you can request an
+              upgrade or downgrade if your project load or complexity changes.
+              We ask for reasonable notice so we can wrap up or hand over active
+              tasks cleanly. For one-off projects, we may also agree a fixed-fee
+              scope instead of a recurring plan.
             </dd>
           </dl>
         </div>
@@ -489,28 +609,21 @@ function FrequentlyAskedQuestions() {
   )
 }
 
-export default function Pricing({
-  searchParams,
-}: {
-  searchParams: { [key: string]: string | string[] | undefined }
-}) {
-  let tier =
-    typeof searchParams.tier === 'string'
-      ? tiers.find(({ slug }) => slug === searchParams.tier)!
+export function PricingSection() {
+  const searchParams = useSearchParams()
+  const tierParam = searchParams.get('tier')
+  const selectedTier =
+    typeof tierParam === 'string'
+      ? tiers.find(({ slug }) => slug === tierParam) || tiers[0]
       : tiers[0]
 
   return (
-    <main className="overflow-hidden">
-      <GradientPearl />
-      <Container>
-        <Navbar />
-      </Container>
+    <section id="pricing">
       <Header />
       <PricingCards />
-      <PricingTable selectedTier={tier} />
+      <PricingTable selectedTier={selectedTier} />
       <Testimonial />
       <FrequentlyAskedQuestions />
-      <Footer />
-    </main>
+    </section>
   )
 }

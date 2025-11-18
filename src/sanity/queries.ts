@@ -128,3 +128,131 @@ export async function getCategories() {
     query: CATEGORIES_QUERY,
   })
 }
+
+// Resource queries
+const TOTAL_RESOURCES_QUERY = defineQuery(/* groq */ `count(*[
+  _type == "resource"
+  && defined(slug.current)
+  && ($resourceType == null || resourceType == $resourceType)
+  && ($searchQuery == null || title match $searchQuery || excerpt match $searchQuery)
+])`)
+
+export async function getResourcesCount(
+  resourceType?: string,
+  searchQuery?: string,
+) {
+  return await sanityFetch({
+    query: TOTAL_RESOURCES_QUERY,
+    params: {
+      resourceType: resourceType ?? null,
+      searchQuery: searchQuery ? `*${searchQuery}*` : null,
+    },
+  })
+}
+
+const RESOURCES_QUERY = defineQuery(/* groq */ `*[
+  _type == "resource"
+  && defined(slug.current)
+  && ($resourceType == null || resourceType == $resourceType)
+  && ($searchQuery == null || title match $searchQuery || excerpt match $searchQuery)
+]|order(isFeatured desc, publishedAt desc)[$startIndex...$endIndex]{
+  title,
+  "slug": slug.current,
+  publishedAt,
+  mainImage,
+  excerpt,
+  resourceType,
+  author->{
+    name,
+    image,
+  },
+}`)
+
+export async function getResources(
+  startIndex: number,
+  endIndex: number,
+  resourceType?: string,
+  searchQuery?: string,
+) {
+  return await sanityFetch({
+    query: RESOURCES_QUERY,
+    params: {
+      startIndex,
+      endIndex,
+      resourceType: resourceType ?? null,
+      searchQuery: searchQuery ? `*${searchQuery}*` : null,
+    },
+  })
+}
+
+const FEATURED_RESOURCES_QUERY = defineQuery(/* groq */ `*[
+  _type == "resource"
+  && isFeatured == true
+  && defined(slug.current)
+]|order(publishedAt desc)[0...$quantity]{
+  title,
+  "slug": slug.current,
+  publishedAt,
+  mainImage,
+  excerpt,
+  resourceType,
+  author->{
+    name,
+    image,
+  },
+}`)
+
+export async function getFeaturedResources(quantity: number) {
+  return await sanityFetch({
+    query: FEATURED_RESOURCES_QUERY,
+    params: { quantity },
+  })
+}
+
+const RESOURCE_QUERY = defineQuery(/* groq */ `*[
+  _type == "resource"
+  && slug.current == $slug
+][0]{
+  publishedAt,
+  title,
+  mainImage,
+  excerpt,
+  body,
+  resourceType,
+  author->{
+    name,
+    image,
+  },
+}
+`)
+
+export async function getResource(slug: string) {
+  return await sanityFetch({
+    query: RESOURCE_QUERY,
+    params: { slug },
+  })
+}
+
+const SEARCH_RESOURCES_QUERY = defineQuery(/* groq */ `*[
+  _type == "resource"
+  && defined(slug.current)
+  && (title match $searchQuery || excerpt match $searchQuery)
+]|order(publishedAt desc){
+  title,
+  "slug": slug.current,
+  publishedAt,
+  mainImage,
+  excerpt,
+  resourceType,
+  author->{
+    name,
+    image,
+  },
+}`)
+
+export async function searchResources(searchQuery: string) {
+  return await sanityFetch({
+    query: SEARCH_RESOURCES_QUERY,
+    params: { searchQuery: `*${searchQuery}*` },
+  })
+}

@@ -28,11 +28,11 @@ export function GradientPearl(props: DivProps) {
 }
 
 // Orange: vibrant amber/orange for callouts
-export function GradientOrange(props: DivProps) {
+export function GradientCrimson(props: DivProps) {
   return (
     <GradientBase
       {...props}
-      gradientClasses="bg-linear-115 to-[#fde2a8] via-[#f5a25d] via-70% from-[#f07818] to-90% sm:bg-linear-145"
+      gradientClasses="bg-linear-115 to-[#A51C30] via-[#20040A] via-70% from-[#770F25] to-90% sm:bg-linear-145"
     />
   )
 }
