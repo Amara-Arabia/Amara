@@ -2,7 +2,7 @@
 
 import { MagnifyingGlassIcon } from '@heroicons/react/16/solid'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { FormEvent, useState } from 'react'
+import { useState, type FormEvent } from 'react'
 
 export function SearchBar({ searchQuery }: { searchQuery?: string }) {
   const router = useRouter()
