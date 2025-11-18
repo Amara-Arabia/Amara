@@ -16,7 +16,7 @@ export function Hero() {
           }}
         />
         {/* Semi-transparent gradient overlay to maintain readability */}
-        <GradientPearl className="absolute inset-0 opacity-10" />
+        <GradientPearl className="absolute inset-0 luminosity-50 opacity-5" />
 
         <Container className="relative">
           <Navbar />
@@ -27,7 +27,7 @@ export function Hero() {
       <div className="bg-white">
         <Container>
           <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-48">
-            <h1 className="font-display font-semibold tracking-normal text-balance text-[#591306] text-shadow-sm text-4xl/[0.8] sm:text-5xl/[0.8] md:text-6xl/[0.8]">
+            <h1 className="font-display font-semibold tracking-normal text-balance text-[#A51C30] text-shadow-sm text-4xl/[0.8] sm:text-5xl/[0.8] md:text-6xl/[0.8]">
               Your UAE Journey Starts Here
             </h1>
             <p className="text-balance mt-8 max-w-2xl text-xl/7 font-medium text-gray-800/75 sm:text-2xl/8">

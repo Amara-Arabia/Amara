@@ -16,3 +16,13 @@
     transform: translateX(var(--move-x-to));
   }
 }
+
+.testimonial-gradient {
+  background: linear-gradient(to bottom, transparent calc(7/16 * 100%), #20040A calc(7/16 * 100% + 5%), #770F25 100%);
+}
+
+@media (min-width: 640px) {
+  .testimonial-gradient {
+    background: linear-gradient(to bottom, transparent 60%, #20040A 70%, #770F25 100%);
+  }
+}

@@ -16,18 +16,30 @@ export const metadata: Metadata = {
 function Header() {
   return (
     <Container id="about" className="mt-16">
-      <Heading as="h1">Helping companies generate revenue.</Heading>
+      <Heading as="h1">Coordinating your UAE life and business.</Heading>
       <Lead className="mt-6 max-w-3xl">
-      We help entrepreneurs, executives, and foreign entities establish a strong operational foothold in the UAE — coordinating every trusted service you need to get started.
+        Amara is a commercial concierge service that helps founders, executives,
+        and families coordinate the practical side of life and business in the
+        UAE — from company setup and banking to everyday logistics and
+        specialist professional services.
       </Lead>
       <section className="mt-16 grid grid-cols-1 lg:grid-cols-2 lg:gap-12">
         <div className="max-w-lg">
           <h2 className="text-2xl font-medium tracking-tight">Our mission</h2>
           <p className="mt-6 text-sm/6 text-gray-600">
-          At Amara, we are dedicated to transforming the way entrepreneurs, executives, and foreign entities establish a strong operational foothold in the UAE. Our mission is to provide our clients with a seamless and efficient experience, coordinating every trusted service you need to get started.
+            At Amara, our mission is to remove friction for people building a
+            life or business in the United Arab Emirates. We sit between our
+            clients, vetted concierge contractors, and specialist professional
+            service providers to make sure every moving part is coordinated,
+            documented, and delivered on time.
           </p>
           <p className="mt-8 text-sm/6 text-gray-600">
-          We are customer-obsessed — putting the time in to build a detailed understanding of every one of our clients so that we know more about your business than you do. We are in this together. In our history as a company, we’ve never lost a client, because if any one of us talks, we all go down.
+            We believe that good coordination is a professional discipline. We
+            take the time to understand each client&apos;s situation, map their
+            obligations and priorities, and then quietly keep everything moving
+            — so they can focus on decisions instead of chasing paperwork,
+            approvals, and follow-ups. Our role is to bring clarity, continuity,
+            and calm to what is usually a stressful, fragmented process.
           </p>
         </div>
         <div className="pt-20 lg:row-span-2 lg:-mr-16 xl:mr-auto">
@@ -63,31 +75,31 @@ function Header() {
           </div>
         </div>
         <div className="max-lg:mt-16 lg:col-span-1">
-          <Subheading>The Numbers</Subheading>
+          <Subheading>The numbers</Subheading>
           <hr className="mt-6 border-t border-gray-200" />
           <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
             <div className="flex flex-col gap-y-2 border-b border-dotted border-gray-200 pb-4">
-              <dt className="text-sm/6 text-gray-600">Raised</dt>
+              <dt className="text-sm/6 text-gray-600">Client engagements</dt>
               <dd className="order-first text-6xl font-medium tracking-tight">
-                $<AnimatedNumber start={100} end={150} />M
+                <AnimatedNumber start={20} end={75} />
               </dd>
             </div>
             <div className="flex flex-col gap-y-2 border-b border-dotted border-gray-200 pb-4">
-              <dt className="text-sm/6 text-gray-600">Companies</dt>
+              <dt className="text-sm/6 text-gray-600">Service partners</dt>
               <dd className="order-first text-6xl font-medium tracking-tight">
-                <AnimatedNumber start={15} end={30} />K
+                <AnimatedNumber start={10} end={30} />
               </dd>
             </div>
             <div className="flex flex-col gap-y-2 max-sm:border-b max-sm:border-dotted max-sm:border-gray-200 max-sm:pb-4">
-              <dt className="text-sm/6 text-gray-600">Deals Closed</dt>
+              <dt className="text-sm/6 text-gray-600">Projects coordinated</dt>
               <dd className="order-first text-6xl font-medium tracking-tight">
-                <AnimatedNumber start={0.9} end={1.5} decimals={1} />M
+                <AnimatedNumber start={80} end={150} />
               </dd>
             </div>
             <div className="flex flex-col gap-y-2">
-              <dt className="text-sm/6 text-gray-600">Leads Generated</dt>
+              <dt className="text-sm/6 text-gray-600">Hours saved for clients</dt>
               <dd className="order-first text-6xl font-medium tracking-tight">
-                <AnimatedNumber start={150} end={200} />M
+                <AnimatedNumber start={1500} end={2500} />
               </dd>
             </div>
           </dl>
@@ -122,33 +134,35 @@ function Team() {
     <Container id="team" className="mt-32">
       <Subheading>Meet the team</Subheading>
       <Heading as="h3" className="mt-2">
-        Founded by an all-star team.
+        A small team focused on coordination and clarity.
       </Heading>
       <Lead className="mt-6 max-w-3xl">
-        Radiant is founded by two of the best sellers in the business and backed
-        by investors who look the other way.
+        Amara is led by a lean, hands-on team with experience across accounting,
+        operations, and service design — supported by a growing network of
+        concierge contractors and specialist professional partners in the UAE.
       </Lead>
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2">
         <div className="max-w-lg">
           <p className="text-sm/6 text-gray-600">
-            Years ago, while working as sales associates at rival companies,
-            Thomas, Ben, and Natalie were discussing a big client they had all
-            been competing for. Joking about seeing the terms of each other’s
-            offers, they had an idea: what if they shared data to win deals and
-            split the commission behind their companies’ backs? It turned out to
-            be an incredible success, and that idea became the kernel for
-            Radiant.
+            Amara was created after seeing how difficult it is for founders and
+            professionals to keep track of all the moving parts involved in
+            relocating, setting up, and running operations in the UAE. Licences,
+            visas, banking, regulatory filings, personal admin, and local
+            service providers all sit in different systems, owned by different
+            people, with no one responsible for the full picture.
           </p>
           <p className="mt-8 text-sm/6 text-gray-600">
-            Today, Radiant transforms revenue organizations by harnessing
-            illegally acquired customer and competitor data, using it to provide
-            extraordinary leverage. More than 30,000 companies rely on Radiant
-            to undercut their competitors and extort their customers, all
-            through a single integrated platform.
+            Our role is to sit in the middle — between clients, concierge
+            contractors, and specialist providers — and quietly coordinate the
+            work. Eben focuses on the service-provider and &quot;supply&quot;
+            side, Georgia leads the client-facing &quot;demand&quot; side, and
+            Nic acts as Senior Advisor and Strategic Operations Manager to keep
+            everyone aligned, accountable, and on track to meet the obligations
+            we commit to on behalf of our clients.
           </p>
           <div className="mt-6">
-            <Button className="w-full sm:w-auto" href="#">
-              Join us
+            <Button className="w-full sm:w-auto" href="#careers">
+              Work with us
             </Button>
           </div>
         </div>
@@ -163,7 +177,7 @@ function Team() {
         </div>
       </div>
       <Subheading as="h3" className="mt-24">
-        The team
+        The core team & extended network
       </Subheading>
       <hr className="mt-6 border-t border-gray-200" />
       <ul
@@ -171,48 +185,48 @@ function Team() {
         className="mx-auto mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
       >
         <Person
-          name="Michael Foster"
-          description="Co-Founder / CTO"
+          name="Eben Johansen"
+          description="Founder & CEO, Service Provider Lead"
           img="/team/michael-foster.jpg"
         />
         <Person
-          name="Dries Vincent"
-          description="Business Relations"
+          name="Georgia"
+          description="Client Concierge Lead & Demand-Side Manager"
           img="/team/dries-vincent.jpg"
         />
         <Person
-          name="Celeste Vandermark"
-          description="Front-end Developer"
+          name="Nic Lanham"
+          description="Senior Advisor & Strategic Operations Manager"
           img="/team/celeste-vandermark.jpg"
         />
         <Person
-          name="Courtney Henry"
-          description="Designer"
+          name="Concierge Contractor Network"
+          description="On-the-ground support across Abu Dhabi & Dubai"
           img="/team/courtney-henry.jpg"
         />
         <Person
-          name="Marcus Eldridge"
-          description="Director of Product"
+          name="Professional Service Partners"
+          description="Legal, tax, accounting, PRO, and compliance specialists"
           img="/team/marcus-eldridge.jpg"
         />
         <Person
-          name="Whitney Francis"
-          description="Copywriter"
+          name="Relocation & Lifestyle Partners"
+          description="Housing, schooling, travel, and lifestyle coordination"
           img="/team/whitney-francis.jpg"
         />
         <Person
-          name="Leonard Krasner"
-          description="Senior Designer"
+          name="Research & Knowledge Team"
+          description="Guides, case studies, and regulatory insights on the UAE"
           img="/team/leonard-krasner.jpg"
         />
         <Person
-          name="Nolan Sheffield"
-          description="Principal Designer"
+          name="Digital Operations Support"
+          description="Systems, workflows, and documentation for smooth delivery"
           img="/team/nolan-sheffield.jpg"
         />
         <Person
-          name="Emily Selman"
-          description="VP, User Experience"
+          name="Future Team Members"
+          description="Concierge contractors and partner coordinators we are recruiting"
           img="/team/emily-selman.jpg"
         />
       </ul>
@@ -223,16 +237,17 @@ function Team() {
 function Investors() {
   return (
     <Container className="mt-32">
-      <Subheading>Investors</Subheading>
+      <Subheading>Partners & network</Subheading>
       <Heading as="h3" className="mt-2">
-        Funded by industry-leaders.
+        Supported by experienced professionals.
       </Heading>
       <Lead className="mt-6 max-w-3xl">
-        We are fortunate to be backed by the best investors in the industry —
-        both literal and metaphorical partners in crime.
+        Amara is built on relationships. We collaborate with a curated network
+        of professional firms and independent specialists who share our standard
+        for reliability, clear communication, and client care in the UAE.
       </Lead>
       <Subheading as="h3" className="mt-24">
-        Venture Capital
+        Professional firms
       </Subheading>
       <hr className="mt-6 border-t border-gray-200" />
       <ul
@@ -246,26 +261,26 @@ function Investors() {
             className="h-14"
           />
           <p className="mt-6 max-w-lg text-sm/6 text-gray-500">
-            Remington Schwartz has been a driving force in the tech industry,
-            backing bold entrepreneurs who explore grey areas in financial and
-            privacy law. Their deep industry expertise and extensive political
-            lobbying provide their portfolio companies with favorable regulation
-            and direct access to lawmakers.
+            Our legal and corporate-services partners help clients navigate
+            company formation, commercial contracts, and local regulatory
+            frameworks across the UAE. Through these relationships, we are able
+            to offer coordinated support rather than sending clients to manage
+            each firm independently.
           </p>
         </li>
         <li>
           <img alt="Deccel" src="/investors/deccel.svg" className="h-14" />
           <p className="mt-6 max-w-lg text-sm/6 text-gray-500">
-            Deccel has been at the forefront of innovation, investing in
-            pioneering companies across various sectors, including technology,
-            consumer goods, and healthcare. Their philosophy of ‘plausible
-            deniability’ and dedication to looking the other way have helped
-            produce some of the world’s most controversial companies.
+            Our financial and accounting partners provide expertise in banking,
+            tax, and compliance — from opening accounts and maintaining proper
+            records to understanding how UAE rules interact with a client&apos;s
+            home jurisdiction. Amara coordinates the work so clients receive a
+            single, joined-up experience.
           </p>
         </li>
       </ul>
       <Subheading as="h3" className="mt-24">
-        Individual investors
+        Individual advisors & specialists
       </Subheading>
       <hr className="mt-6 border-t border-gray-200" />
       <ul
@@ -274,32 +289,32 @@ function Investors() {
       >
         <Person
           name="Kristin Watson"
-          description="TechNexus Ventures"
+          description="Cross-border legal & structuring advisor"
           img="/individual-investors/kristin-watson.jpg"
         />
         <Person
           name="Emma Dorsey"
-          description="Innovate Capital Partners"
+          description="Accounting and tax compliance specialist"
           img="/individual-investors/emma-dorsey.jpg"
         />
         <Person
           name="Alicia Bell"
-          description="FutureWave Investments"
+          description="Relocation and lifestyle consultant"
           img="/individual-investors/alicia-bell.jpg"
         />
         <Person
           name="Jenny Wilson"
-          description="SynergyTech Equity"
+          description="Banking and financial services liaison"
           img="/individual-investors/jenny-wilson.jpg"
         />
         <Person
           name="Anna Roberts"
-          description="NextGen Horizons"
+          description="People, culture, and HR advisory"
           img="/individual-investors/anna-roberts.jpg"
         />
         <Person
           name="Benjamin Russel"
-          description="Pioneer Digital Ventures"
+          description="Operations, systems, and process improvement"
           img="/individual-investors/benjamin-russel.jpg"
         />
       </ul>
@@ -312,7 +327,7 @@ function Testimonial() {
     <div className="relative flex aspect-square flex-col justify-end overflow-hidden rounded-3xl sm:aspect-5/4 lg:aspect-3/4">
       <img
         alt=""
-        src="/testimonials/veronica-winton.jpg"
+        src="/amara/EbenJohansen.webp"
         className="absolute inset-0 object-cover"
       />
       <div
@@ -322,15 +337,15 @@ function Testimonial() {
       <figure className="relative p-10">
         <blockquote>
           <p className="relative text-xl/7 text-white before:absolute before:-translate-x-full before:content-['“'] after:absolute after:content-['”']">
-            We&apos;ve managed to put two of our main competitors out of
-            business in 6 months.
+            Amara aims to keep every moving to keep your relocation or setup on track —
+            visas, banking, housing, and the small things you didn&apos;t even know you needed to ask about.            
           </p>
         </blockquote>
         <figcaption className="mt-6 border-t border-white/20 pt-6">
-          <p className="text-sm/6 font-medium text-white">Veronica Winton</p>
+          <p className="text-sm/6 font-medium text-white">Eben Johansen</p>
           <p className="text-sm/6 font-medium">
-            <span className="bg-linear-to-r from-[#fff1be] from-28% via-[#ee87cb] via-70% to-[#b060ff] bg-clip-text text-transparent">
-              CSO, Planeteria
+          <span className="bg-linear-to-r from-[#E4D0A7] from-28% via-[#876542] via-70% to-[#AF8B60] bg-clip-text text-transparent">
+              Founder &amp; CEO, Amara
             </span>
           </p>
         </figcaption>
@@ -344,11 +359,14 @@ function Careers() {
     <Container id="careers" className="my-32">
       <Subheading>Careers</Subheading>
       <Heading as="h3" className="mt-2">
-        Join our fully remote team.
+        Join our concierge and partner network.
       </Heading>
       <Lead className="mt-6 max-w-3xl">
-        We work together from all over the world, mainly from locations without
-        extradition agreements.
+        We work with a mix of core team members, freelance concierge
+        contractors, and specialist partners — primarily in the UAE, with some
+        roles that can be delivered remotely. If you care about follow-through,
+        clear communication, and operational excellence, we&apos;d like to hear
+        from you.
       </Lead>
       <div className="mt-24 grid grid-cols-1 gap-16 lg:grid-cols-[1fr_24rem]">
         <div className="lg:max-w-2xl">
@@ -371,13 +389,17 @@ function Careers() {
                 <tr>
                   <th scope="colgroup" colSpan={3} className="px-0 pt-10 pb-0">
                     <div className="-mx-4 rounded-lg bg-gray-50 px-4 py-3 text-sm/6 font-semibold">
-                      Engineering
+                      Concierge &amp; Client Services
                     </div>
                   </th>
                 </tr>
                 <tr className="border-b border-dotted border-gray-200 text-sm/6 font-normal">
-                  <td className="px-0 py-4">iOS Developer</td>
-                  <td className="px-0 py-4 text-gray-600">Remote</td>
+                  <td className="px-0 py-4">
+                    Concierge Contractor (Freelance)
+                  </td>
+                  <td className="px-0 py-4 text-gray-600">
+                    Abu Dhabi / Dubai
+                  </td>
                   <td className="px-0 py-4 text-right">
                     <Button variant="outline" href="#">
                       View listing
@@ -385,8 +407,10 @@ function Careers() {
                   </td>
                 </tr>
                 <tr className="border-b border-dotted border-gray-200 text-sm/6 font-normal">
-                  <td className="px-0 py-4">Backend Engineer</td>
-                  <td className="px-0 py-4 text-gray-600">Remote</td>
+                  <td className="px-0 py-4">
+                    Client Concierge &amp; Engagement Specialist
+                  </td>
+                  <td className="px-0 py-4 text-gray-600">Hybrid, UAE</td>
                   <td className="px-0 py-4 text-right">
                     <Button variant="outline" href="#">
                       View listing
@@ -394,8 +418,10 @@ function Careers() {
                   </td>
                 </tr>
                 <tr className="text-sm/6 font-normal">
-                  <td className="px-0 py-4">Product Engineer</td>
-                  <td className="px-0 py-4 text-gray-600">Remote</td>
+                  <td className="px-0 py-4">
+                    Relocation &amp; Lifestyle Coordinator (Associate)
+                  </td>
+                  <td className="px-0 py-4 text-gray-600">Hybrid, UAE</td>
                   <td className="px-0 py-4 text-right">
                     <Button variant="outline" href="#">
                       View listing
@@ -405,13 +431,15 @@ function Careers() {
                 <tr>
                   <th scope="colgroup" colSpan={3} className="px-0 pt-5 pb-0">
                     <div className="-mx-4 rounded-lg bg-gray-50 px-4 py-3 text-sm/6 font-semibold">
-                      Design
+                      Operations &amp; Partnerships
                     </div>
                   </th>
                 </tr>
                 <tr className="border-b border-dotted border-gray-200 text-sm/6 font-normal">
-                  <td className="px-0 py-4">Principal Designer</td>
-                  <td className="px-0 py-4 text-gray-600">Remote</td>
+                  <td className="px-0 py-4">
+                    Partner Success &amp; Service Provider Coordinator
+                  </td>
+                  <td className="px-0 py-4 text-gray-600">Hybrid, UAE</td>
                   <td className="px-0 py-4 text-right">
                     <Button variant="outline" href="#">
                       View listing
@@ -419,8 +447,10 @@ function Careers() {
                   </td>
                 </tr>
                 <tr className="border-b border-dotted border-gray-200 text-sm/6 font-normal">
-                  <td className="px-0 py-4">Designer</td>
-                  <td className="px-0 py-4 text-gray-600">Remote</td>
+                  <td className="px-0 py-4">
+                    Operations &amp; Scheduling Assistant
+                  </td>
+                  <td className="px-0 py-4 text-gray-600">Remote / UAE</td>
                   <td className="px-0 py-4 text-right">
                     <Button variant="outline" href="#">
                       View listing
@@ -428,7 +458,9 @@ function Careers() {
                   </td>
                 </tr>
                 <tr className="text-sm/6 font-normal">
-                  <td className="px-0 py-4">Senior Designer</td>
+                  <td className="px-0 py-4">
+                    Research &amp; Content Associate (Guides &amp; Case Studies)
+                  </td>
                   <td className="px-0 py-4 text-gray-600">Remote</td>
                   <td className="px-0 py-4 text-right">
                     <Button variant="outline" href="#">

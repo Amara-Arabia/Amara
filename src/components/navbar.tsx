@@ -32,11 +32,12 @@ const navigationItems = [
   { 
     label: 'Resources',
     dropdown: [
-      
+      { href: '/resources', label: 'All Resources' },
       { href: '/setup-guide', label: 'Guides' },
       { href: '/faq', label: 'FAQ' },
     ]
   },
+  { href: '/articles', label: 'Research' },
   
 ]
 
