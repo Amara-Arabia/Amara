@@ -4,12 +4,8 @@ import {
   Disclosure,
   DisclosureButton,
   DisclosurePanel,
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuItems,
 } from '@headlessui/react'
-import { Bars2Icon, ChevronDownIcon } from '@heroicons/react/24/solid'
+import { Bars2Icon } from '@heroicons/react/24/solid'
 import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { Link } from './link'
@@ -29,14 +25,6 @@ const navigationItems = [
   { href: '/#pricing', label: 'Fees' },
   { href: '/company#about', label: 'About Us' },
   { href: '/blog', label: 'Learn More' },
-  { 
-    label: 'Resources',
-    dropdown: [
-      { href: '/resources', label: 'All Resources' },
-      { href: '/setup-guide', label: 'Guides' },
-      { href: '/faq', label: 'FAQ' },
-    ]
-  },
   { href: '/articles', label: 'Research' },
   
 ]
@@ -46,36 +34,12 @@ function DesktopNav({ isLocalhost }: { isLocalhost: boolean }) {
     <nav className="relative hidden lg:flex">
       {navigationItems.map((item) => (
         <PlusGridItem key={item.label} className="relative flex">
-          {item.dropdown ? (
-            <Menu>
-              <MenuButton className="flex items-center gap-1 px-4 py-3 text-base font-medium text-gray-950 bg-blend-multiply data-hover:bg-black/2.5 data-open:bg-black/2.5">
-                {item.label}
-                <ChevronDownIcon className="size-4 fill-gray-950/60" />
-              </MenuButton>
-              <MenuItems
-                anchor="bottom start"
-                className="min-w-64 origin-top-left rounded-lg bg-white p-1 shadow-lg ring-1 ring-black/5 [--anchor-gap:8px] [--anchor-offset:0px] [--anchor-padding:16px] focus:outline-none"
-              >
-                {item.dropdown.map((dropdownItem) => (
-                  <MenuItem key={dropdownItem.href}>
-                    <Link
-                      href={dropdownItem.href}
-                      className="block rounded-md px-4 py-2 text-sm font-medium text-gray-950 data-focus:bg-gray-50"
-                    >
-                      {dropdownItem.label}
-                    </Link>
-                  </MenuItem>
-                ))}
-              </MenuItems>
-            </Menu>
-          ) : (
-            <Link
-              href={item.href!}
-              className="flex items-center px-4 py-3 text-base font-medium text-gray-950 bg-blend-multiply data-hover:bg-black/2.5"
-            >
-              {item.label}
-            </Link>
-          )}
+          <Link
+            href={item.href!}
+            className="flex items-center px-4 py-3 text-base font-medium text-gray-950 bg-blend-multiply data-hover:bg-black/2.5"
+          >
+            {item.label}
+          </Link>
         </PlusGridItem>
       ))}
       {isLocalhost && (
@@ -104,15 +68,10 @@ function MobileNavButton() {
 }
 
 function MobileNav({ isLocalhost }: { isLocalhost: boolean }) {
-  const allLinks: MobileLink[] = navigationItems.flatMap((item) => {
-    if (item.dropdown) {
-      return [
-        { href: '#', label: item.label, isHeader: true },
-        ...item.dropdown.map((dropdownItem) => ({ ...dropdownItem, isSubItem: true })),
-      ]
-    }
-    return [{ href: item.href!, label: item.label }]
-  })
+  const allLinks: MobileLink[] = navigationItems.map((item) => ({
+    href: item.href!,
+    label: item.label,
+  }))
 
   if (isLocalhost) {
     allLinks.push({ href: '/studio', label: 'Studio' })
