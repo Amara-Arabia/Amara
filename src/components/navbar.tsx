@@ -26,7 +26,7 @@ type MobileLink = {
 const navigationItems = [
   
   { href: '/company', label: 'Services' },
-  { href: '/pricing', label: 'Fees' },
+  { href: '/#pricing', label: 'Fees' },
   { href: '/company#about', label: 'About Us' },
   { href: '/blog', label: 'Learn More' },
   { 
