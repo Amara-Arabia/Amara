@@ -172,7 +172,7 @@ export function Navbar({ banner }: { banner?: React.ReactNode }) {
         <PlusGridRow className="relative flex justify-between">
           <div className="relative flex gap-6">
             <PlusGridItem className="py-3">
-              <Link href="/" title="AMARA Home">
+              <Link href="/" title="Amara - Home">
                 <Logo className="h-9" showLabel={false} />
               </Link>
             </PlusGridItem>
