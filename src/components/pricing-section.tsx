@@ -517,7 +517,7 @@ function Testimonial() {
                 </p>
                 <p className="text-sm/6 font-medium">
                   <span className="bg-linear-to-r from-[#F3C366] from-28% to-[#D98E37] via-70% bg-clip-text text-transparent">
-                    Client Concierge Lead, Amara
+                    Co-Founder, Business Development, Amara
                   </span>
                 </p>
               </figcaption>
