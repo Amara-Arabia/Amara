@@ -18,19 +18,19 @@ const amiri = Amiri({
 
 export const metadata: Metadata = {
   title: {
-    template: '%s - AMARA',
-    default: 'AMARA - Market Entry Concierge for Executives',
+    template: '%s - Amara',
+    default: 'Amara - Market Entry Concierge for Executives',
   },
   description:
-    'AMARA coordinates company setup, residency, banking, and relocation for founders and executives entering the United Arab Emirates.',
+    'Amara coordinates company setup, residency, banking, and relocation for founders and executives entering the United Arab Emirates.',
   openGraph: {
-    title: 'AMARA - Market Entry Concierge for Executives',
-    description: 'AMARA coordinates company setup, residency, banking, and relocation for founders and executives entering the United Arab Emirates.',
-    siteName: 'AMARA',
+    title: 'Amara - Market Entry Concierge for Executives',
+    description: 'Amara coordinates company setup, residency, banking, and relocation for founders and executives entering the United Arab Emirates.',
+    siteName: 'Amara',
   },
   twitter: {
-    title: 'AMARA - Market Entry Concierge for Executives',
-    description: 'AMARA coordinates company setup, residency, banking, and relocation for founders and executives entering the United Arab Emirates.',
+    title: 'Amara - Market Entry Concierge for Executives',
+    description: 'Amara coordinates company setup, residency, banking, and relocation for founders and executives entering the United Arab Emirates.',
   },
 }
 
@@ -50,7 +50,7 @@ export default function RootLayout({
         <link
           rel="alternate"
           type="application/rss+xml"
-          title="AMARA Blog"
+          title="Amara Articles"
           href="/blog/feed.xml"
         />
       </head>

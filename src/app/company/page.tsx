@@ -8,9 +8,9 @@ import { Heading, Lead, Subheading } from '@/components/text'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Company',
+  title: 'About Us',
   description:
-    'We’re on a mission to transform revenue organizations by harnessing vast amounts of illegally acquired customer data.',
+    'Amara coordinates company setup, residency, banking, and relocation for founders and executives entering the United Arab Emirates.',
 }
 
 function Header() {
@@ -18,26 +18,16 @@ function Header() {
     <Container id="about" className="mt-16">
       <Heading as="h1">Helping companies generate revenue.</Heading>
       <Lead className="mt-6 max-w-3xl">
-        We’re on a mission to transform revenue organizations by harnessing vast
-        amounts of illegally acquired customer data.
+      We help entrepreneurs, executives, and foreign entities establish a strong operational foothold in the UAE — coordinating every trusted service you need to get started.
       </Lead>
       <section className="mt-16 grid grid-cols-1 lg:grid-cols-2 lg:gap-12">
         <div className="max-w-lg">
           <h2 className="text-2xl font-medium tracking-tight">Our mission</h2>
           <p className="mt-6 text-sm/6 text-gray-600">
-            At Radiant, we are dedicated to transforming the way revenue
-            organizations source and close deals. Our mission is to provide our
-            customers with an unfair advantage over both their competitors and
-            potential customers through insight and analysis. We’ll stop at
-            nothing to get you the data you need to close a deal.
+          At Amara, we are dedicated to transforming the way entrepreneurs, executives, and foreign entities establish a strong operational foothold in the UAE. Our mission is to provide our clients with a seamless and efficient experience, coordinating every trusted service you need to get started.
           </p>
           <p className="mt-8 text-sm/6 text-gray-600">
-            We’re customer-obsessed — putting the time in to build a detailed
-            financial picture of every one of our customers so that we know more
-            about your business than you do. We are in this together, mostly
-            because we are all implicated in large-scale financial crime. In our
-            history as a company, we’ve never lost a customer, because if any
-            one of us talks, we all go down.
+          We are customer-obsessed — putting the time in to build a detailed understanding of every one of our clients so that we know more about your business than you do. We are in this together. In our history as a company, we’ve never lost a client, because if any one of us talks, we all go down.
           </p>
         </div>
         <div className="pt-20 lg:row-span-2 lg:-mr-16 xl:mr-auto">

@@ -3,7 +3,7 @@ import { Button } from './button'
 import { Container } from './container'
 import { Gradient } from './gradient'
 import { Link } from './link'
-import { Logo } from './logo'
+import { Icon } from './logo'
 import { Subheading } from './text'
 
 function CallToAction() {
@@ -18,8 +18,7 @@ function CallToAction() {
         </p>
       </hgroup>
       <p className="mx-auto mt-6 max-w-xs text-sm/6 text-gray-500">
-        Discreet, end-to-end support for founders and executives establishing
-        a presence in the United Arab Emirates.
+        Discreet, end-to-end support for founders and entities establishing a presence in the United Arab Emirates.
       </p>
       <div className="mt-6">
         <Button className="w-full sm:w-auto" href="#contact">
@@ -112,10 +111,10 @@ function ContactInfo() {
     <div className="text-sm/6 text-gray-950">
       <p className="font-medium">Email:</p>
       <Link
-        href="mailto:info@cocouae.com"
+        href="mailto:info@amara-arabia.com"
         className="text-gray-950 data-hover:text-gray-950/75"
       >
-        info@cocouae.com
+        info@amara-arabia.com
       </Link>
     </div>
   )
@@ -125,7 +124,7 @@ function Copyright() {
   return (
     <div className="text-sm/6 text-gray-950 max-w-lg">
       <p className="mb-2">
-        AMARA is operated by Johansen Holdings Limited, Masdar Free Zone, Abu Dhabi, United Arab Emirates.
+      Amara is operated by Johansen Holdings Limited, Masdar Free Zone, Abu Dhabi, United Arab Emirates.
       </p>
       <p className="mb-2 text-xs text-gray-600">
         We coordinate licensed third-party specialists. We do not provide legal, tax, financial, or immigration advice; we facilitate access.
@@ -147,7 +146,7 @@ export function Footer() {
               <div className="grid grid-cols-2 gap-y-10 pb-6 lg:grid-cols-6 lg:gap-8">
                 <div className="col-span-2 flex">
                   <PlusGridItem className="pt-6 lg:pb-6">
-                    <Logo className="h-9" />
+                    <Icon className="h-24" />
                   </PlusGridItem>
                 </div>
                 <div className="col-span-2 grid grid-cols-2 gap-x-8 gap-y-12 lg:col-span-4 lg:grid-cols-subgrid lg:pt-6">

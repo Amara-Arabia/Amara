@@ -95,7 +95,7 @@ function MobileNavButton() {
   return (
     <DisclosureButton
       className="flex size-12 items-center justify-center self-center rounded-lg data-hover:bg-black/5 lg:hidden"
-      aria-label="Open AMARA navigation menu"
+      aria-label="Open Amara navigation menu"
     >
       <Bars2Icon className="size-6" />
     </DisclosureButton>

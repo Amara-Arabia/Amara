@@ -20,31 +20,21 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   description:
-    'AMARA coordinates company setup, residency, banking, and relocation for founders and executives entering the United Arab Emirates.',
+    'Amara coordinates company setup, residency, banking, and relocation for founders and executives entering the United Arab Emirates.',
 }
 
 function Hero() {
   return (
     <div className="relative">
-      {/* Background image layer - full coverage */}
+      {/* Geometric pattern background */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: 'url(/images/pexels-diego-f-parra-33199-15129778.jpg)',
+          backgroundImage: 'url(/images/vecteezy_ornate-white-architectural-design_69894046.jpg)',
         }}
       />
-       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10"
-        style={{
-          backgroundImage: 'url(/images/geometricpattern.svg)',
-        }}
-      />
-      {/* Geometric pattern layer with diagonal fade */}
-      <div className="absolute inset-0">
-        
-      </div>
       {/* Semi-transparent gradient overlay to maintain readability */}
-      <GradientPearl className="absolute inset-0" />
+      <GradientPearl className="absolute inset-0 opacity-70" />
 
       <Container className="relative">
         <Navbar />

@@ -24,7 +24,7 @@ Your new logo file has been implemented throughout the entire web application!
 // Updated Logo Component
 <img 
   src="/company/logo.png" 
-  alt="AMARA" 
+  alt="Amara" 
   className="h-9 object-contain"
 />
 ```
@@ -45,7 +45,7 @@ Your new logo file has been implemented throughout the entire web application!
 
 ## 🎊 **Your Brand Identity is Complete!**
 
-AMARA now has consistent, professional logo placement throughout the entire website. Your custom logo enhances the luxury positioning and creates a cohesive brand experience for visitors.
+Amara now has consistent, professional logo placement throughout the entire website. Your custom logo enhances the luxury positioning and creates a cohesive brand experience for visitors.
 
 **The logo replacement is 100% complete and active!** 🚀
 

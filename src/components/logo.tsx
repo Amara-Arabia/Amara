@@ -2,7 +2,7 @@ import { clsx } from 'clsx'
 
 export function Logo({
   className,
-  showLabel = true,
+  showLabel = false,
 }: {
   className?: string
   showLabel?: boolean
@@ -11,17 +11,43 @@ export function Logo({
     <div className={clsx('flex flex-col items-center gap-1 h-16', className)}>
       <img 
         src="/amara_logo.webp" 
-        alt="AMARA Logo" 
+        alt="Amara Logo" 
         className="h-full w-auto object-contain"
       />
       {showLabel ? (
         <span className="font-semibold tracking-tight text-gray-950 text-xs">
-          AMARA
+          Amara
         </span>
       ) : null}
     </div>
   )
 }
+
+
+export function Icon({
+  className,
+  showLabel = false,
+}: {
+  className?: string
+  showLabel?: boolean
+}) {
+  return (
+    <div className={clsx('flex flex-col items-center gap-1 h-16', className)}>
+      <img 
+        src="/amara_icon.webp" 
+        alt="Amara Icon" 
+        className="h-full w-auto object-contain"
+      />
+      {showLabel ? (
+        <span className="font-semibold tracking-tight text-gray-950 text-xs">
+          Amara
+        </span>
+      ) : null}
+    </div>
+  )
+}
+
+
 
 export function Mark({ className }: { className?: string }) {
   return (

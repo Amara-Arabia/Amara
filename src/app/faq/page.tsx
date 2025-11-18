@@ -71,11 +71,11 @@ export default function FAQ() {
       title: "Getting Started",
       faqs: [
         {
-          question: "What services does AMARA provide?",
-          answer: "AMARA is a comprehensive market entry concierge service. We coordinate company setup, residency visas, banking relationships, housing arrangements, health insurance, and executive onboarding for founders and leadership teams relocating to the United Arab Emirates. Think of us as your dedicated team handling all the logistics of establishing your business presence in the UAE."
+          question: "What services does Amara provide?",
+          answer: "Amara is a comprehensive market entry concierge service. We coordinate company setup, residency visas, banking relationships, housing arrangements, health insurance, and executive onboarding for founders and leadership teams relocating to the United Arab Emirates. Think of us as your dedicated team handling all the logistics of establishing your business presence in the UAE."
         },
         {
-          question: "Who is AMARA designed for?",
+          question: "Who is Amara designed for?",
           answer: "We primarily serve founders, executives, and leadership teams looking to establish a business presence in the UAE. Our clients typically include tech entrepreneurs expanding to MENA markets, financial services professionals, consultants, and established companies opening regional offices. We focus on high-growth businesses and experienced professionals who value efficiency and discretion."
         },
         {
@@ -83,7 +83,7 @@ export default function FAQ() {
           answer: "The typical timeline is 8-12 weeks from initial consultation to operational setup. Company formation usually takes 2-3 weeks, banking can take 2-4 weeks (depending on the bank), and visa processing typically requires 4-6 weeks. We run many processes in parallel to minimize overall timeline, and we provide regular updates throughout."
         },
         {
-          question: "What makes AMARA different from other service providers?",
+          question: "What makes Amara different from other service providers?",
           answer: "Unlike traditional business setup companies, we provide end-to-end coordination of your entire market entry - not just company formation. We handle the complete executive experience: business setup, personal banking, residency, housing, schools for children, health insurance, and ongoing compliance. We're essentially your UAE operations team before you have one."
         }
       ]
