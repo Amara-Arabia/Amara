@@ -1,5 +1,20 @@
 import '@/styles/tailwind.css'
+import { Italiana, Amiri } from 'next/font/google'
 import type { Metadata } from 'next'
+
+const italiana = Italiana({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-display',
+})
+
+const amiri = Amiri({
+  weight: ['400', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-elegante',
+})
 
 export const metadata: Metadata = {
   title: {
@@ -25,24 +40,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${italiana.variable} ${amiri.variable}`}>
       <head>
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
           href="https://api.fontshare.com/css?f%5B%5D=switzer@400,500,600,700&amp;display=swap"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Italiana&family=Amiri:wght@400;700&display=swap"
         />
         <link
           rel="alternate"
