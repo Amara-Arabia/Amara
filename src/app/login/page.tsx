@@ -6,41 +6,65 @@ import { Link } from '@/components/link'
 import { Mark } from '@/components/logo'
 import { Field, Input, Label } from '@headlessui/react'
 import { clsx } from 'clsx'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { getAuthCallbackUrl } from '@/lib/config'
+import { useSearchParams } from 'next/navigation'
+import type { AuthMessage, LoginQueryParams } from '@/lib/auth-types'
 
 export default function Login() {
-  const [email, setEmail] = useState('')
-  const [isLoading, setIsLoading] = useState(false)
-  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
-  const router = useRouter()
+  const [email, setEmail] = useState<string>('')
+  const [isLoading, setIsLoading] = useState<boolean>(false)
+  const [message, setMessage] = useState<AuthMessage | null>(null)
   const searchParams = useSearchParams()
-  const error = searchParams.get('error')
+  const error = searchParams.get('error') as LoginQueryParams['error'] | null
+  const reason = searchParams.get('reason') ?? undefined
 
   // Show unauthorized error if redirected from protected route
   const unauthorizedError = error === 'unauthorized'
+  const authError = error === 'auth_error'
+
+  // Display error from query params on mount
+  useEffect(() => {
+    if (authError) {
+      const errorMessage = reason
+        ? decodeURIComponent(reason)
+        : 'Authentication failed. Please try again.'
+      setMessage({ type: 'error', text: errorMessage })
+    }
+  }, [authError, reason])
 
   const handleMagicLink = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
     setMessage(null)
 
-    const supabase = createClient()
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
-      },
-    })
+    try {
+      const supabase = createClient()
+      const callbackUrl = getAuthCallbackUrl()
+      const { error: signInError } = await supabase.auth.signInWithOtp({
+        email,
+        options: {
+          emailRedirectTo: callbackUrl,
+        },
+      })
 
-    if (error) {
-      setMessage({ type: 'error', text: error.message })
-      setIsLoading(false)
-    } else {
+      if (signInError) {
+        setMessage({ type: 'error', text: signInError.message })
+        setIsLoading(false)
+      } else {
+        setMessage({
+          type: 'success',
+          text: 'Check your email for the magic link to sign in.',
+        })
+        setIsLoading(false)
+        // Clear email field on success
+        setEmail('')
+      }
+    } catch (err) {
       setMessage({
-        type: 'success',
-        text: 'Check your email for the magic link to sign in.',
+        type: 'error',
+        text: 'An unexpected error occurred. Please try again.',
       })
       setIsLoading(false)
     }
@@ -63,7 +87,7 @@ export default function Login() {
                 ? 'Please sign in to access the dashboard.'
                 : 'Sign in to your account to continue.'}
             </p>
-            {unauthorizedError && (
+            {unauthorizedError && !message && (
               <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200">
                 Unauthorized access. Please sign in to continue.
               </div>
