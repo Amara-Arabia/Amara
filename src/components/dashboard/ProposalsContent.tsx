@@ -6,7 +6,8 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { StatusTabs, type StatusTab } from '@/components/layout/StatusTabs'
 import { ActionBar } from '@/components/layout/ActionBar'
 import { ViewToggle, type ViewMode } from '@/components/layout/ViewToggle'
-import { KanbanBoard, type KanbanColumnData } from './KanbanBoard'
+import { KanbanBoard } from './KanbanBoard'
+import { type KanbanColumnData } from './KanbanColumn'
 import { ListView } from './ListView'
 import type { KanbanCardData } from './KanbanCard'
 
@@ -69,7 +70,7 @@ export function ProposalsContent() {
           />
         </div>
         <div className="flex-shrink-0">
-          <ViewToggle viewMode={viewMode} onViewModeChange={setViewMode} />
+          <ViewToggle viewMode={viewMode} onViewModeChange={setViewMode} viewType="kanban" />
         </div>
       </div>
       <ActionBar

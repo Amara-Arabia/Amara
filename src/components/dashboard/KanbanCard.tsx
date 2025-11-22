@@ -5,6 +5,7 @@ export type KanbanCardData = {
   title: string
   description?: string
   tags?: string[]
+  category?: string
   metadata?: Record<string, string>
 }
 

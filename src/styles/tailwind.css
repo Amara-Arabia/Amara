@@ -26,3 +26,8 @@
     background: linear-gradient(to bottom, transparent 60%, #20040A 70%, #770F25 100%);
   }
 }
+
+/* Hide scrollbar for webkit browsers */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
