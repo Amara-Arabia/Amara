@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import type { User, Session } from '@supabase/supabase-js'
+import type { UserType } from '@/lib/auth-types'
 
 /**
  * Get the current authenticated user
@@ -160,6 +161,98 @@ export async function signOut(): Promise<never> {
   const supabase = await createClient()
   await supabase.auth.signOut()
   redirect('/login')
+}
+
+/**
+ * Check if an email belongs to Amara Staff
+ * 
+ * This function determines if a user is Amara Staff by checking:
+ * 1. Email domain (if AMARA_STAFF_EMAIL_DOMAIN env var is set)
+ * 2. User metadata role (if user object is provided)
+ * 3. Profiles table role (if user object is provided and profiles table exists)
+ * 
+ * @param email - The email address to check
+ * @param user - Optional authenticated user object for role checking
+ * @returns true if the user is Amara Staff, false otherwise
+ * 
+ * @example
+ * ```tsx
+ * // Check by email only (before authentication)
+ * const isStaff = await isAmaraStaff('user@amara-arabia.ae')
+ * 
+ * // Check with authenticated user (more accurate)
+ * const user = await getUser()
+ * if (user) {
+ *   const isStaff = await isAmaraStaff(user.email, user)
+ * }
+ * ```
+ */
+export async function isAmaraStaff(
+  email: string,
+  user?: User | null
+): Promise<boolean> {
+  // Check email domain if configured
+  const staffDomain = process.env.NEXT_PUBLIC_AMARA_STAFF_EMAIL_DOMAIN
+  if (staffDomain && email.toLowerCase().endsWith(`@${staffDomain.toLowerCase()}`)) {
+    return true
+  }
+
+  // If user object is provided, check metadata and profiles
+  if (user) {
+    // Check user_metadata first
+    const userRole = user.user_metadata?.role
+    if (userRole === 'staff' || userRole === 'admin') {
+      return true
+    }
+
+    // Fallback: check profiles table if it exists
+    const supabase = await createClient()
+    try {
+      const { data: profile, error } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', user.id)
+        .single()
+
+      if (!error && profile) {
+        const profileRole = profile.role
+        if (profileRole === 'staff' || profileRole === 'admin') {
+          return true
+        }
+      }
+    } catch {
+      // Profiles table might not exist, ignore error
+    }
+  }
+
+  return false
+}
+
+/**
+ * Get the user type (staff or client)
+ * 
+ * @param email - The email address to check
+ * @param user - Optional authenticated user object for role checking
+ * @returns 'staff' if Amara Staff, 'client' otherwise
+ * 
+ * @example
+ * ```tsx
+ * const userType = await getUserType('user@example.com')
+ * // Returns 'client'
+ * 
+ * const user = await getUser()
+ * if (user) {
+ *   const userType = await getUserType(user.email, user)
+ *   // Returns 'staff' or 'client'
+ * }
+ * ```
+ */
+export async function getUserType(
+  email: string,
+  user?: User | null
+): Promise<UserType> {
+  const isStaff = await isAmaraStaff(email, user)
+  return isStaff ? 'staff' : 'client'
 }
 
 

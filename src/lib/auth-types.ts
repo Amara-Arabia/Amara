@@ -39,3 +39,13 @@ export interface AuthMessage {
   text: string
 }
 
+/**
+ * Authentication method types
+ */
+export type AuthMethod = 'magic_link' | 'password'
+
+/**
+ * User type classification
+ */
+export type UserType = 'staff' | 'client'
+

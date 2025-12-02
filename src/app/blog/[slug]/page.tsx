@@ -5,6 +5,7 @@ import { GradientBackground } from '@/components/gradient'
 import { Link } from '@/components/link'
 import { Navbar } from '@/components/navbar'
 import { Heading, Subheading } from '@/components/text'
+import { portableTextComponents } from '@/components/PortableTextComponents'
 import { image } from '@/sanity/image'
 import { getPost } from '@/sanity/queries'
 import { ChevronLeftIcon } from '@heroicons/react/16/solid'
@@ -122,128 +123,7 @@ export default async function BlogPost({
               {post.body && (
                 <PortableText
                   value={post.body}
-                  components={{
-                    block: {
-                      normal: ({ children }) => (
-                        <p className="my-10 text-base/8 first:mt-0 last:mb-0">
-                          {children}
-                        </p>
-                      ),
-                      h2: ({ children }) => {
-                        const text = String(
-                          (Array.isArray(children) ? children : [children])
-                            .map((c: any) => (typeof c === 'string' ? c : ''))
-                            .join(''),
-                        )
-                        const id = slugify(text)
-                        return (
-                          <h2
-                            id={id}
-                            className="mt-12 mb-10 scroll-mt-24 text-2xl/8 font-medium tracking-tight text-gray-950 first:mt-0 last:mb-0"
-                          >
-                            {children}
-                          </h2>
-                        )
-                      },
-                      h3: ({ children }) => {
-                        const text = String(
-                          (Array.isArray(children) ? children : [children])
-                            .map((c: any) => (typeof c === 'string' ? c : ''))
-                            .join(''),
-                        )
-                        const id = slugify(text)
-                        return (
-                          <h3
-                            id={id}
-                            className="mt-12 mb-10 scroll-mt-24 text-xl/8 font-medium tracking-tight text-gray-950 first:mt-0 last:mb-0"
-                          >
-                            {children}
-                          </h3>
-                        )
-                      },
-                      blockquote: ({ children }) => (
-                        <blockquote className="my-10 border-l-2 border-l-gray-300 pl-6 text-base/8 text-gray-950 first:mt-0 last:mb-0">
-                          {children}
-                        </blockquote>
-                      ),
-                    },
-                    types: {
-                      image: ({ value }) =>
-                        value?.asset ? (
-                          <img
-                            alt={value.alt || ''}
-                            src={image(value).width(2000).url()}
-                            className="w-full rounded-2xl"
-                          />
-                        ) : null,
-                      separator: ({ value }) => {
-                        switch (value.style) {
-                          case 'line':
-                            return (
-                              <hr className="my-8 border-t border-gray-200" />
-                            )
-                          case 'space':
-                            return <div className="my-8" />
-                          default:
-                            return null
-                        }
-                      },
-                    },
-                    list: {
-                      bullet: ({ children }) => (
-                        <ul className="list-disc pl-4 text-base/8 marker:text-gray-400">
-                          {children}
-                        </ul>
-                      ),
-                      number: ({ children }) => (
-                        <ol className="list-decimal pl-4 text-base/8 marker:text-gray-400">
-                          {children}
-                        </ol>
-                      ),
-                    },
-                    listItem: {
-                      bullet: ({ children }) => {
-                        return (
-                          <li className="my-2 pl-2 has-[br]:mb-8">
-                            {children}
-                          </li>
-                        )
-                      },
-                      number: ({ children }) => {
-                        return (
-                          <li className="my-2 pl-2 has-[br]:mb-8">
-                            {children}
-                          </li>
-                        )
-                      },
-                    },
-                    marks: {
-                      strong: ({ children }) => (
-                        <strong className="font-semibold text-gray-950">
-                          {children}
-                        </strong>
-                      ),
-                      code: ({ children }) => (
-                        <>
-                          <span aria-hidden>`</span>
-                          <code className="text-[15px]/8 font-semibold text-gray-950">
-                            {children}
-                          </code>
-                          <span aria-hidden>`</span>
-                        </>
-                      ),
-                      link: ({ value, children }) => {
-                        return (
-                          <Link
-                            href={value.href}
-                            className="font-medium text-gray-950 underline decoration-gray-400 underline-offset-4 data-hover:decoration-gray-600"
-                          >
-                            {children}
-                          </Link>
-                        )
-                      },
-                    },
-                  }}
+                  components={portableTextComponents}
                 />
               )}
               <div className="mt-10">

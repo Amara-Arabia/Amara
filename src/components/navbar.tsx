@@ -7,7 +7,6 @@ import {
 } from '@headlessui/react'
 import { Bars2Icon } from '@heroicons/react/24/solid'
 import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
 import { Link } from './link'
 import { Logo } from './logo'
 import { PlusGrid, PlusGridItem, PlusGridRow } from './plus-grid'
@@ -29,7 +28,7 @@ const navigationItems = [
   
 ]
 
-function DesktopNav({ isLocalhost }: { isLocalhost: boolean }) {
+function DesktopNav() {
   return (
     <nav className="relative hidden lg:flex">
       {navigationItems.map((item) => (
@@ -42,16 +41,6 @@ function DesktopNav({ isLocalhost }: { isLocalhost: boolean }) {
           </Link>
         </PlusGridItem>
       ))}
-      {isLocalhost && (
-        <PlusGridItem className="relative flex">
-          <Link
-            href="/studio"
-            className="flex items-center px-4 py-3 text-base font-medium text-gray-950 bg-blend-multiply data-hover:bg-black/2.5"
-          >
-            Studio
-          </Link>
-        </PlusGridItem>
-      )}
     </nav>
   )
 }
@@ -67,15 +56,11 @@ function MobileNavButton() {
   )
 }
 
-function MobileNav({ isLocalhost }: { isLocalhost: boolean }) {
+function MobileNav() {
   const allLinks: MobileLink[] = navigationItems.map((item) => ({
     href: item.href!,
     label: item.label,
   }))
-
-  if (isLocalhost) {
-    allLinks.push({ href: '/studio', label: 'Studio' })
-  }
 
   return (
     <DisclosurePanel className="lg:hidden">
@@ -117,15 +102,6 @@ function MobileNav({ isLocalhost }: { isLocalhost: boolean }) {
 }
 
 export function Navbar({ banner }: { banner?: React.ReactNode }) {
-  const [isLocalhost, setIsLocalhost] = useState(false)
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const host = window.location.hostname
-      setIsLocalhost(host === 'localhost' || host === '127.0.0.1')
-    }
-  }, [])
-
   return (
     <Disclosure as="header" className="pt-12 sm:pt-16">
       <PlusGrid>
@@ -142,11 +118,11 @@ export function Navbar({ banner }: { banner?: React.ReactNode }) {
               </div>
             )}
           </div>
-          <DesktopNav isLocalhost={isLocalhost} />
+          <DesktopNav />
           <MobileNavButton />
         </PlusGridRow>
       </PlusGrid>
-      <MobileNav isLocalhost={isLocalhost} />
+      <MobileNav />
     </Disclosure>
   )
 }
