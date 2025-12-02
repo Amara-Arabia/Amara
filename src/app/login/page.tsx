@@ -6,13 +6,13 @@ import { Link } from '@/components/link'
 import { Mark } from '@/components/logo'
 import { Field, Input, Label, Radio, RadioGroup } from '@headlessui/react'
 import { clsx } from 'clsx'
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, Suspense } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { getAuthCallbackUrl } from '@/lib/config'
 import { useSearchParams } from 'next/navigation'
 import type { AuthMessage, LoginQueryParams, AuthMethod } from '@/lib/auth-types'
 
-export default function Login() {
+function LoginForm() {
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
   const [authMethod, setAuthMethod] = useState<AuthMethod>('magic_link')
@@ -309,5 +309,28 @@ export default function Login() {
         </div>
       </div>
     </main>
+  )
+}
+
+export default function Login() {
+  return (
+    <Suspense fallback={
+      <main className="overflow-hidden bg-gray-50">
+        <GradientPearl />
+        <div className="isolate flex min-h-dvh items-center justify-center p-6 lg:p-8">
+          <div className="w-full max-w-md rounded-xl bg-white shadow-md ring-1 ring-black/5 p-7 sm:p-11">
+            <div className="flex items-start">
+              <Link href="/" title="Home">
+                <Mark className="h-9 fill-black" />
+              </Link>
+            </div>
+            <h1 className="mt-8 text-base/6 font-medium">Welcome back!</h1>
+            <p className="mt-1 text-sm/5 text-gray-600">Loading...</p>
+          </div>
+        </div>
+      </main>
+    }>
+      <LoginForm />
+    </Suspense>
   )
 }

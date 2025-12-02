@@ -7,7 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typegen": "sanity schema extract --path=src/sanity/extract.json && sanity typegen generate && rm ./src/sanity/extract.json"
+    "typegen": "sanity schema extract --path=src/sanity/extract.json && sanity typegen generate && rm ./src/sanity/extract.json",
+    "check:deploy": "node scripts/check-deployment.js",
+    "check:env": "node scripts/validate-env.js",
+    "check:build": "bash scripts/verify-build.sh",
+    "check:types": "tsc --noEmit"
   },
   "dependencies": {
     "@headlessui/react": "^2.1.1",

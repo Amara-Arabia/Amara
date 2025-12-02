@@ -1,8 +1,9 @@
 import { image } from '@/sanity/image'
 import { getPostsForFeed } from '@/sanity/queries'
-import type { FEED_POSTS_QUERYResult } from '@/sanity/types'
 import { Feed } from 'feed'
 import assert from 'node:assert'
+
+type FeedPost = Awaited<ReturnType<typeof getPostsForFeed>>[0]
 
 export async function GET(req: Request) {
   let siteUrl = new URL(req.url).origin
@@ -27,7 +28,7 @@ export async function GET(req: Request) {
 
   let posts = await getPostsForFeed()
 
-  posts.forEach((post: FEED_POSTS_QUERYResult[0]) => {
+  posts.forEach((post: FeedPost) => {
     try {
       assert(typeof post.title === 'string')
       assert(typeof post.slug === 'string')

@@ -1,4 +1,4 @@
-import { ImageIcon, CodeIcon, TableIcon, InfoOutlineIcon } from '@sanity/icons'
+import { ImageIcon, CodeIcon, InfoOutlineIcon } from '@sanity/icons'
 import { defineArrayMember, defineField, defineType } from 'sanity'
 
 export const blockContentType = defineType({
@@ -114,7 +114,6 @@ export const blockContentType = defineType({
       title: 'Table',
       name: 'table',
       type: 'object',
-      icon: TableIcon,
       fields: [
         defineField({
           name: 'rows',
