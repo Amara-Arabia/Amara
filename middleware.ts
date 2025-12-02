@@ -1,6 +1,19 @@
 import { type NextRequest } from 'next/server'
 import { updateSession } from '@/lib/supabase/middleware'
 
+/**
+ * Middleware for session management and route protection
+ * 
+ * Only runs on routes that need authentication checking:
+ * - /dashboard/* (protected routes)
+ * 
+ * Explicitly excluded:
+ * - /login (public auth page)
+ * - /auth/* (auth callbacks and API routes)
+ * - /api/* (API routes - handle auth internally)
+ * - Static assets (_next/static, _next/image, images, favicon)
+ * - Public routes (/, /blog, /company, etc.)
+ */
 export async function middleware(request: NextRequest) {
   return await updateSession(request)
 }
@@ -8,13 +21,19 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - public folder
+     * Match only protected routes:
+     * - /dashboard and all sub-routes
+     * 
+     * Explicitly exclude:
+     * - /login
+     * - /auth/*
+     * - /api/*
+     * - /_next/* (Next.js internals)
+     * - Static assets (images, favicon, etc.)
+     * - Public routes (/, /blog, /company, etc.)
      */
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/dashboard/:path*',
   ],
 }
+
 

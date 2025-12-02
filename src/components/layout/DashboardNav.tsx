@@ -18,6 +18,7 @@ const navItems = [
   { name: 'Templates', href: '/dashboard/templates' },
   { name: 'Guides', href: '/dashboard/guides' },
   { name: 'Proposals', href: '/dashboard/proposals' },
+  { name: 'Studio', href: '/dashboard/studio' },
 ]
 
 export function DashboardNav() {

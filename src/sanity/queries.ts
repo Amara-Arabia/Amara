@@ -256,3 +256,45 @@ export async function searchResources(searchQuery: string) {
     params: { searchQuery: `*${searchQuery}*` },
   })
 }
+
+// Proposal queries
+const PROPOSALS_QUERY = defineQuery(/* groq */ `*[
+  _type == "proposal"
+  && defined(slug.current)
+]|order(preparedAt desc){
+  title,
+  "slug": slug.current,
+  clientName,
+  preparedAt,
+  summary,
+}`)
+
+export async function getProposals() {
+  return await sanityFetch({
+    query: PROPOSALS_QUERY,
+  })
+}
+
+const PROPOSAL_QUERY = defineQuery(/* groq */ `*[
+  _type == "proposal"
+  && slug.current == $slug
+][0]{
+  title,
+  "slug": slug.current,
+  clientName,
+  preparedAt,
+  summary,
+  sections[]{
+    sectionKey,
+    title,
+    description,
+    content
+  }
+}`)
+
+export async function getProposal(slug: string) {
+  return await sanityFetch({
+    query: PROPOSAL_QUERY,
+    params: { slug },
+  })
+}

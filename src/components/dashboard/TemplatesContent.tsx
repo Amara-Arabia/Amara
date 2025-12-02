@@ -6,9 +6,11 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { StatusTabs, type StatusTab } from '@/components/layout/StatusTabs'
 import { ActionBar } from '@/components/layout/ActionBar'
 import { ViewToggle, type ViewMode } from '@/components/layout/ViewToggle'
-import { KanbanBoard, type KanbanColumnData } from './KanbanBoard'
+import { KanbanBoard } from './KanbanBoard'
+import { type KanbanColumnData } from './KanbanColumn'
 import { ListView } from './ListView'
 import type { KanbanCardData } from './KanbanCard'
+import { categories } from './categories'
 
 const initialStatusTabs: StatusTab[] = [
   { id: 'all', label: 'All', count: 0 },
@@ -17,29 +19,21 @@ const initialStatusTabs: StatusTab[] = [
   { id: 'archived', label: 'Archived', count: 0 },
 ]
 
-const initialColumns: KanbanColumnData[] = [
-  { id: 'todo', title: 'To Do', cards: [] },
-  { id: 'in-progress', title: 'In Progress', cards: [] },
-  { id: 'review', title: 'Review', cards: [] },
-  { id: 'done', title: 'Done', cards: [] },
-]
+const initialColumns: KanbanColumnData[] = categories.map((category) => ({
+  id: category.code.toLowerCase(),
+  title: category.name,
+  cards: [],
+}))
 
 export function TemplatesContent() {
-  const [viewMode, setViewMode] = useState<ViewMode>('kanban')
+  const [viewMode, setViewMode] = useState<ViewMode>('grid')
   const [activeTab, setActiveTab] = useState('all')
   const [searchValue, setSearchValue] = useState('')
   const [statusTabs] = useState(initialStatusTabs)
-  const [columns, setColumns] = useState(initialColumns)
   const [items, setItems] = useState<KanbanCardData[]>([])
 
-  // Flatten columns for list view
-  const allItems: KanbanCardData[] =
-    viewMode === 'list'
-      ? items
-      : columns.flatMap((column) => column.cards)
-
   // Filter items based on search and active tab
-  const filteredItems = allItems.filter((item) => {
+  const filteredItems = items.filter((item) => {
     const matchesSearch =
       searchValue === '' ||
       item.title.toLowerCase().includes(searchValue.toLowerCase()) ||
@@ -47,6 +41,12 @@ export function TemplatesContent() {
     const matchesTab = activeTab === 'all' || item.tags?.includes(activeTab)
     return matchesSearch && matchesTab
   })
+
+  // Group filtered items by category for grid view
+  const categoryColumns: KanbanColumnData[] = initialColumns.map((column) => ({
+    ...column,
+    cards: filteredItems.filter((item) => item.category?.toUpperCase() === column.id.toUpperCase()),
+  }))
 
   return (
     <>
@@ -69,7 +69,7 @@ export function TemplatesContent() {
           />
         </div>
         <div className="flex-shrink-0">
-          <ViewToggle viewMode={viewMode} onViewModeChange={setViewMode} />
+          <ViewToggle viewMode={viewMode} onViewModeChange={setViewMode} viewType="grid" />
         </div>
       </div>
       <ActionBar
@@ -77,15 +77,8 @@ export function TemplatesContent() {
         onSearchChange={setSearchValue}
         actionButton={{ label: 'New Template', onClick: () => {} }}
       />
-      {viewMode === 'kanban' ? (
-        <KanbanBoard
-          columns={columns.map((col) => ({
-            ...col,
-            cards: filteredItems.filter((item) =>
-              col.cards.some((c) => c.id === item.id)
-            ),
-          }))}
-        />
+      {viewMode === 'grid' ? (
+        <KanbanBoard columns={categoryColumns} />
       ) : (
         <ListView items={filteredItems} />
       )}
