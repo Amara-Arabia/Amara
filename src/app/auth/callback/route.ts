@@ -3,6 +3,12 @@ import { getAppUrl } from '@/lib/config'
 import { createRouteHandlerClient } from '@/lib/supabase/server'
 
 /**
+ * Force dynamic rendering for auth callback
+ * This route must be dynamic as it handles runtime authentication callbacks
+ */
+export const dynamic = 'force-dynamic'
+
+/**
  * Auth callback route handler
  * 
  * Handles the callback from Supabase magic link authentication.
