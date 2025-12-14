@@ -106,11 +106,11 @@ function TestimonialCard({
         <blockquote>
           <p className="relative text-xl/7 text-white">
             <span aria-hidden="true" className="absolute -translate-x-full">
-              "
+              &quot;
             </span>
             {children}
             <span aria-hidden="true" className="absolute">
-              "
+              &quot;
             </span>
           </p>
         </blockquote>
@@ -148,11 +148,6 @@ function CallToAction() {
 }
 
 export function Testimonials() {
-  // Hide testimonials section if no testimonials are available
-  if (testimonials.length === 0) {
-    return null
-  }
-
   let scrollRef = useRef<HTMLDivElement | null>(null)
   let { scrollX } = useScroll({ container: scrollRef })
   let [setReferenceWindowRef, bounds] = useMeasure()
@@ -161,6 +156,11 @@ export function Testimonials() {
   useMotionValueEvent(scrollX, 'change', (x) => {
     setActiveIndex(Math.floor(x / scrollRef.current!.children[0].clientWidth))
   })
+
+  // Hide testimonials section if no testimonials are available
+  if (testimonials.length === 0) {
+    return null
+  }
 
   function scrollTo(index: number) {
     let gap = 32

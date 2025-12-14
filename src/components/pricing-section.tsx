@@ -123,7 +123,7 @@ function PricingCards() {
           <h3 className="text-sm/6 font-semibold text-gray-950">Changing needs? No problem.</h3>
           <ul className="mt-4 space-y-3 text-sm/6 text-gray-950/75">
             <li>• Upgrade or downgrade plans month-to-month.</li>
-            <li>• We'll recommend a higher tier if your workload consistently exceeds your hours.</li>
+            <li>• We&apos;ll recommend a higher tier if your workload consistently exceeds your hours.</li>
             <li>• No penalties — just clear alignment between capacity and demand.</li>
           </ul>
         </div>

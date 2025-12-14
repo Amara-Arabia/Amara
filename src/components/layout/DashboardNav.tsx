@@ -31,7 +31,7 @@ export function DashboardNav() {
     supabase.auth.getUser().then(({ data: { user } }) => {
       setUserEmail(user?.email || null)
     })
-  }, [])
+  }, [supabase.auth])
 
   const handleSignOut = async () => {
     await supabase.auth.signOut()

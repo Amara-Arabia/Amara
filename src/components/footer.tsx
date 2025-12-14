@@ -324,7 +324,6 @@ function ZohoFormModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                       aria-required="false"
                       aria-label="First Name"
                       name="First Name"
-                      aria-valuemax={40}
                       maxLength={40}
                     />
                     <div className="zcwf_col_help" />
@@ -344,7 +343,6 @@ function ZohoFormModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                       aria-required="true"
                       aria-label="Last Name"
                       name="Last Name"
-                      aria-valuemax={80}
                       maxLength={80}
                     />
                     <div className="zcwf_col_help" />
@@ -366,7 +364,6 @@ function ZohoFormModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                       aria-required="true"
                       aria-label="Email"
                       name="Email"
-                      aria-valuemax={100}
                       data-crmlabel=""
                       maxLength={100}
                     />
@@ -384,7 +381,6 @@ function ZohoFormModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                       aria-required="false"
                       aria-label="Mobile"
                       name="Mobile"
-                      aria-valuemax={30}
                       maxLength={30}
                     />
                     <div className="zcwf_col_help" />
@@ -401,7 +397,6 @@ function ZohoFormModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                       aria-required="false"
                       aria-label="Company"
                       name="Company"
-                      aria-valuemax={200}
                       maxLength={200}
                     />
                     <div className="zcwf_col_help" />
