@@ -35,7 +35,8 @@ export function WhatHappensNext() {
 
   return (
     <section className="relative overflow-hidden py-24 sm:py-32">
-      <Container>
+     
+      <Container className="relative">
         <div className="mx-auto grid max-w-2xl grid-cols-1 items-start gap-x-8 gap-y-16 sm:gap-y-24 lg:grid-cols-2 lg:mx-0 lg:max-w-none">
           {/* Left Timeline */}
           <div>
@@ -71,7 +72,7 @@ export function WhatHappensNext() {
                         className={classNames(
                           'absolute top-4 left-4 mt-0.5 -ml-px h-full w-0.5',
                           isComplete
-                            ? 'bg-[#D98E37]'
+                            ? 'bg-[#9D7948]'
                             : 'bg-gray-300'
                         )}
                       />
@@ -84,12 +85,12 @@ export function WhatHappensNext() {
                             className={classNames(
                               'relative z-10 flex size-8 items-center justify-center rounded-full transition-all',
                               isComplete
-                                ? 'bg-[#D98E37] hover:bg-[#D98E37]/90'
+                                ? 'bg-[#9D7948] hover:bg-[#9D7948]/90'
                                 : 'border-2',
                               isComplete
                                 ? ''
                                 : isCurrent
-                                  ? 'border-[#D98E37] bg-white hover:border-[#D98E37]/80'
+                                  ? 'border-[#9D7948] bg-white hover:border-[#9D7948]/80'
                                   : 'border-gray-300 bg-white group-hover:border-[#876542]'
                             )}
                           >
@@ -100,7 +101,7 @@ export function WhatHappensNext() {
                                 className={classNames(
                                   'size-2.5 rounded-full transition-colors',
                                   isCurrent
-                                    ? 'bg-[#D98E37]'
+                                    ? 'bg-[#9D7948]'
                                     : 'bg-transparent group-hover:bg-[#876542]'
                                 )}
                               />
@@ -112,9 +113,9 @@ export function WhatHappensNext() {
                             className={classNames(
                               'text-lg font-semibold',
                               isComplete
-                                ? 'text-[#A51C30]'
+                                ? 'text-[#9D7948]'
                                 : isCurrent
-                                  ? 'text-[#D98E37]'
+                                  ? 'text-[#A51C30]'
                                   : 'text-gray-500'
                             )}
                           >
@@ -136,26 +137,26 @@ export function WhatHappensNext() {
 
           {/* Right Visual */}
           <div className="lg:pr-4">
-            <div className="relative overflow-hidden rounded-3xl px-6 pt-64 pb-4 shadow-2xl sm:px-12 lg:px-8 xl:px-10">
-              <img
-                alt="UAE Market Entry"
-                src="/amara_pattern.webp"
-                className="absolute inset-0 size-full object-cover brightness-75 saturate-90"
-              />
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#770F25] via-[#A51C30] to-[#D98E37] opacity-85" />
+          <div className="relative overflow-hidden rounded-3xl px-6 pt-64 pb-4 shadow-2xl sm:px-12 lg:px-8 xl:px-10">
+                  <img
+                    alt="UAE Market Entry"
+                    src="/amara_pattern.webp"
+                    className="absolute inset-0 size-full object-cover brightness-75 saturate-90"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#E3CB98] via-[#9D7948] to-[#E9D5A7] opacity-85" />
 
-              <div
-                aria-hidden="true"
-                className="absolute top-1/2 left-1/2 -ml-16 -translate-x-1/2 -translate-y-1/2 transform-gpu blur-3xl"
-              >
-                <div
-                  style={{
-                    clipPath:
-                      'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-                  }}
-                  className="aspect-1097/845 w-274.25 bg-gradient-to-tr from-[#770F25] to-[#D98E37] opacity-60"
-                />
-              </div>
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-1/2 left-1/2 -ml-16 -translate-x-1/2 -translate-y-1/2 transform-gpu blur-3xl"
+                  >
+                    <div
+                      style={{
+                        clipPath:
+                          'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
+                      }}
+                      className="aspect-1097/845 w-274.25 bg-gradient-to-tr from-[#E9D5A7] to-[#9D7948] opacity-100"
+                    />
+                  </div>
               <figure className="relative isolate">
                 <svg
                   fill="none"

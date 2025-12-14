@@ -1,41 +1,84 @@
-import { clsx } from 'clsx'
-import { Subheading } from './text'
+'use client'
 
-// Update this array with real partner/client logos when available
-// Format: { name: string, src: string, alt: string }
-const logos: Array<{ name: string; src: string; alt: string }> = [
-  // Add real logos here when available
-  // Example:
-  // { name: 'Partner 1', src: '/logo-cloud/partner1.svg', alt: 'Partner 1' },
+import Image from 'next/image'
+import { clsx } from 'clsx'
+
+const logos: Array<{ name: string; src: string; alt: string; tall?: boolean }> = [
+  { name: 'ADQ', src: '/logo-cloud/logo_ADQ.svg', alt: 'ADQ' },
+  { name: 'QWILR', src: '/logo-cloud/logo_QWILR.svg', alt: 'QWILR' },
+  { name: 'TEAMWORK', src: '/logo-cloud/logo_TEAMWORK.svg', alt: 'TEAMWORK', tall: true },
+  { name: 'XERO', src: '/logo-cloud/logo_XERO.webp', alt: 'XERO' },
+  { name: 'ADIO', src: '/logo-cloud/logo_ADIO.webp', alt: 'ADIO' },
+  { name: 'AIRTABLE', src: '/logo-cloud/logo_AIRTABLE.webp', alt: 'AIRTABLE', tall: true },
+  { name: 'CIMA', src: '/logo-cloud/logo_CIMA.webp', alt: 'CIMA' },
+  { name: 'FTA Text', src: '/logo-cloud/logo_UAE_gov_dark.webp', alt: 'FTA Text', tall: true },
+  { name: 'FINANCE HOUSE', src: '/logo-cloud/logo_FINANCEHOUSE.webp', alt: 'FINANCE HOUSE' },
+  { name: 'DIFC', src: '/logo-cloud/logo_DIFC.webp', alt: 'DIFC' },
+  { name: 'EMARATAX', src: '/logo-cloud/logo_EMARATAX.webp', alt: 'EMARATAX', tall: true },
+  { name: 'DMCC', src: '/logo-cloud/logo_DMCC.webp', alt: 'DMCC' },
+  { name: 'ZOHO', src: '/logo-cloud/logo_ZOHO.webp', alt: 'ZOHO' },
+  { name: 'WIO', src: '/logo-cloud/logo-WIO.webp', alt: 'WIO' },
 ]
 
 export function LogoCloud({
   className,
-}: React.ComponentPropsWithoutRef<'div'>) {
+}: React.ComponentPropsWithoutRef<'section'>) {
   // If no logos are available, return null to hide the section
   if (logos.length === 0) {
     return null
   }
 
   return (
-    <div className={clsx(className, 'py-12')}>
-      <div className="text-center">
-        <Subheading className="text-gray-500">Trusted by</Subheading>
+    <section className={clsx(className, 'bg-transparent px-4 py-8 sm:px-6 sm:py-12')}>
+      <div className="mx-auto max-w-7xl">
+        <p className="mb-6 text-center text-sm text-zinc-700 dark:text-zinc-300 sm:mb-8 sm:text-lg">
+          Our experience is your assurance and peace of mind:
+        </p>
+
+        <div className="overflow-hidden">
+          <div className="relative w-full">
+            <ul
+              role="list"
+              className="flex animate-marquee gap-x-8 w-max sm:gap-x-12"
+            >
+              {logos.concat(logos).map((company, index) => (
+                <li
+                  key={`${company.name}-${index}`}
+                  className="flex shrink-0 items-center justify-center h-16 w-28 sm:h-20 sm:w-40"
+                >
+                  <Image
+                    src={company.src}
+                    alt={company.alt}
+                    height={company.tall ? 72 : 56}
+                    width={company.tall ? 96 : 72}
+                    loading="lazy"
+                    className={clsx(
+                      'w-auto object-contain grayscale dark:invert opacity-80 transition',
+                      company.tall
+                        ? 'max-h-16 sm:max-h-28'
+                        : 'max-h-12 sm:max-h-20'
+                    )}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
-      <div
-        className={clsx(
-          'mt-8 flex justify-between max-sm:mx-auto max-sm:max-w-md max-sm:flex-wrap max-sm:justify-evenly max-sm:gap-x-4 max-sm:gap-y-4',
-        )}
-      >
-        {logos.map((logo) => (
-          <img
-            key={logo.name}
-            alt={logo.alt}
-            src={logo.src}
-            className="h-9 max-sm:mx-auto sm:h-8 lg:h-12 opacity-60 grayscale transition-opacity hover:opacity-100 hover:grayscale-0"
-          />
-        ))}
-      </div>
-    </div>
+
+      <style jsx>{`
+        @keyframes marquee {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+        .animate-marquee {
+          animation: marquee 40s linear infinite;
+        }
+      `}</style>
+    </section>
   )
 }

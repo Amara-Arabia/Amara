@@ -31,14 +31,12 @@ export default function Home() {
           <Container className="mt-10">
             <LogoCloud />
           </Container>
-                    
           <WhatHappensNext />
-        
-          <Testimonials />
           <Suspense fallback={<div />}>
             <PricingSection />
           </Suspense>
           <ResourceHighlights />
+          <Testimonials />
           <HomepageFAQ />
         </main>
         <Footer />

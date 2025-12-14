@@ -60,9 +60,10 @@ export function Hero() {
       </div>
 
       {/* Content section below image with solid background */}
-      <div className="bg-white">
-        <Container>
-          <div className="pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-48">
+      <div className="relative bg-white">
+       
+        <Container className="relative">
+          <div className="pt-16 pb-12 sm:pt-4 sm:pb-4 md:pt-8 md:pb-8">
             <div className="mx-auto grid max-w-2xl grid-cols-1 items-start gap-x-8 gap-y-16 sm:gap-y-24 lg:grid-cols-2 lg:mx-0 lg:max-w-none">
               {/* Left Visual */}
               <div className="lg:pr-4">
@@ -72,7 +73,7 @@ export function Hero() {
                     src="/amara_pattern.webp"
                     className="absolute inset-0 size-full object-cover brightness-75 saturate-90"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[#770F25] via-[#A51C30] to-[#D98E37] opacity-85" />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#E3CB98] via-[#9D7948] to-[#E9D5A7] opacity-85" />
 
                   <div
                     aria-hidden="true"
@@ -83,7 +84,7 @@ export function Hero() {
                         clipPath:
                           'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
                       }}
-                      className="aspect-1097/845 w-274.25 bg-gradient-to-tr from-[#770F25] to-[#D98E37] opacity-60"
+                      className="aspect-1097/845 w-274.25 bg-gradient-to-tr from-[#E9D5A7] to-[#9D7948] opacity-100"
                     />
                   </div>
                   <figure className="relative isolate">

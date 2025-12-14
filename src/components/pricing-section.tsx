@@ -69,7 +69,7 @@ const tiers: Tier[] = [
 function Header() {
   return (
     <Container className="mt-16">
-      <Heading as="h3">Concierge support, priced by coordination capacity.</Heading>
+      <Heading as="h2">Concierge support, priced by coordination capacity.</Heading>
       <Lead className="mt-6 max-w-3xl">
         Amara works as an extension of your team — coordinating providers, tracking tasks,
         and keeping things moving as priorities evolve. Plans are priced by monthly
@@ -82,7 +82,7 @@ function Header() {
 function ModelItem({ title, text }: { title: string; text: string }) {
   return (
     <div className="rounded-3xl bg-white/60 p-6 ring-1 ring-black/5">
-      <h3 className="text-sm/6 font-semibold text-gray-950">{title}</h3>
+      <h3 className="text-sm/6 font-semibold text-[#770F25]">{title}</h3>
       <p className="mt-3 text-sm/6 text-gray-950/75">{text}</p>
     </div>
   )
@@ -119,6 +119,14 @@ function PricingCards() {
             <PricingCard key={tier.slug} tier={tier} />
           ))}
         </div>
+        <div className="mt-12 rounded-3xl bg-gray-50 p-8 ring-1 ring-black/5">
+          <h3 className="text-sm/6 font-semibold text-gray-950">Changing needs? No problem.</h3>
+          <ul className="mt-4 space-y-3 text-sm/6 text-gray-950/75">
+            <li>• Upgrade or downgrade plans month-to-month.</li>
+            <li>• We'll recommend a higher tier if your workload consistently exceeds your hours.</li>
+            <li>• No penalties — just clear alignment between capacity and demand.</li>
+          </ul>
+        </div>
       </Container>
     </div>
   )
@@ -136,7 +144,7 @@ function PricingCard({ tier }: { tier: Tier }) {
             </div>
             {tier.popular ? (
               <span className="inline-flex items-center rounded-full bg-black/5 px-3 py-1 text-xs font-medium text-gray-900">
-                Most chosen
+                Popular
               </span>
             ) : null}
           </div>
@@ -181,14 +189,7 @@ function PricingCard({ tier }: { tier: Tier }) {
 function UpgradeDowngradeSection() {
   return (
     <Container className="mt-16">
-      <div className="rounded-3xl bg-gray-50 p-8 ring-1 ring-black/5">
-        <h3 className="text-sm/6 font-semibold text-gray-950">Changing needs? No problem.</h3>
-        <ul className="mt-4 space-y-3 text-sm/6 text-gray-950/75">
-          <li>• Upgrade or downgrade plans month-to-month.</li>
-          <li>• We'll recommend a higher tier if your workload consistently exceeds your hours.</li>
-          <li>• No penalties — just clear alignment between capacity and demand.</li>
-        </ul>
-      </div>
+     
     </Container>
   )
 }
@@ -228,7 +229,6 @@ export function PricingSection() {
       <Header />
       <HoursModelSection />
       <PricingCards />
-      <UpgradeDowngradeSection />
       <OnDemandCTA />
     </section>
   )
