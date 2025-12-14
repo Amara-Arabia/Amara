@@ -12,7 +12,10 @@ import {
   getPosts,
   getPostsCount,
 } from '@/sanity/queries'
-import type { FEATURED_POSTS_QUERYResult, CATEGORIES_QUERYResult, POSTS_QUERYResult } from '@/sanity/types'
+
+type FeaturedPost = Awaited<ReturnType<typeof getFeaturedPosts>>[0]
+type Category = Awaited<ReturnType<typeof getCategories>>[0]
+type Post = Awaited<ReturnType<typeof getPosts>>[0]
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import {
   CheckIcon,
@@ -46,7 +49,7 @@ async function FeaturedPosts() {
       <Container>
         <h2 className="text-2xl font-medium tracking-tight">Featured</h2>
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-3">
-          {featuredPosts.map((post: FEATURED_POSTS_QUERYResult[0]) => (
+          {featuredPosts.map((post: FeaturedPost) => (
             <div
               key={post.slug}
               className="relative flex flex-col rounded-3xl bg-white p-2 shadow-md ring-1 shadow-black/5 ring-black/5"
@@ -105,7 +108,7 @@ async function Categories({ selected }: { selected?: string }) {
     <div className="flex flex-wrap items-center justify-between gap-2">
       <Menu>
         <MenuButton className="flex items-center justify-between gap-2 font-medium">
-          {categories.find(({ slug }: CATEGORIES_QUERYResult[0]) => slug === selected)?.title ||
+          {categories.find(({ slug }: Category) => slug === selected)?.title ||
             'All categories'}
           <ChevronUpDownIcon className="size-4 fill-gray-900" />
         </MenuButton>
@@ -123,7 +126,7 @@ async function Categories({ selected }: { selected?: string }) {
               <p className="col-start-2 text-sm/6">All categories</p>
             </Link>
           </MenuItem>
-          {categories.map((category: CATEGORIES_QUERYResult[0]) => (
+          {categories.map((category: Category) => (
             <MenuItem key={category.slug}>
               <Link
                 href={`/blog?category=${category.slug}`}
@@ -162,7 +165,7 @@ async function Posts({ page, category }: { page: number; category?: string }) {
 
   return (
     <div className="mt-6">
-      {posts.map((post: POSTS_QUERYResult[0]) => (
+      {posts.map((post: Post) => (
         <div
           key={post.slug}
           className="relative grid grid-cols-1 border-b border-b-gray-100 py-10 first:border-t first:border-t-gray-200 max-sm:gap-3 sm:grid-cols-3"

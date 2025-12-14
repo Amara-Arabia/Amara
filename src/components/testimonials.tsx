@@ -18,48 +18,22 @@ import { Link } from './link'
 import { GradientCrimson } from './gradient'
 import { Heading, Subheading } from './text'
 
-const testimonials = [
-  {
-    img: '/testimonials/tina-yards.jpg',
-    name: 'Tina Yards',
-    title: 'VP of Sales, Protocol',
-    quote:
-      'Thanks to Radiant, we’re finding new leads that we never would have found with legal methods.',
-  },
-  {
-    img: '/testimonials/conor-neville.jpg',
-    name: 'Conor Neville',
-    title: 'Head of Customer Success, TaxPal',
-    quote:
-      'Radiant made undercutting all of our competitors an absolute breeze.',
-  },
-  {
-    img: '/testimonials/amy-chase.jpg',
-    name: 'Amy Chase',
-    title: 'Head of GTM, Pocket',
-    quote:
-      'We closed a deal in literally a few minutes because we knew their exact budget.',
-  },
-  {
-    img: '/testimonials/veronica-winton.jpg',
-    name: 'Veronica Winton',
-    title: 'CSO, Planeteria',
-    quote:
-      'We’ve managed to put two of our main competitors out of business in 6 months.',
-  },
-  {
-    img: '/testimonials/dillon-lenora.jpg',
-    name: 'Dillon Lenora',
-    title: 'VP of Sales, Detax',
-    quote: 'I was able to replace 80% of my team with RadiantAI bots.',
-  },
-  {
-    img: '/testimonials/harriet-arron.jpg',
-    name: 'Harriet Arron',
-    title: 'Account Manager, Commit',
-    quote:
-      'I’ve smashed all my targets without having to speak to a lead in months.',
-  },
+// Update this array with real testimonials when available
+// Format: { img: string, name: string, title: string, quote: string }
+const testimonials: Array<{
+  img: string
+  name: string
+  title: string
+  quote: string
+}> = [
+  // Add real testimonials here when available
+  // Example:
+  // {
+  //   img: '/testimonials/client-name.jpg',
+  //   name: 'Client Name',
+  //   title: 'Title, Company',
+  //   quote: 'Testimonial quote here...',
+  // },
 ]
 
 function TestimonialCard({
@@ -132,11 +106,11 @@ function TestimonialCard({
         <blockquote>
           <p className="relative text-xl/7 text-white">
             <span aria-hidden="true" className="absolute -translate-x-full">
-              “
+              "
             </span>
             {children}
             <span aria-hidden="true" className="absolute">
-              ”
+              "
             </span>
           </p>
         </blockquote>
@@ -157,12 +131,12 @@ function CallToAction() {
   return (
     <div>
       <p className="max-w-sm text-sm/6 text-gray-600">
-        Join the best sellers in the business and start using Radiant to hit
-        your targets today.
+        Join founders and executives who trust Amara to coordinate their UAE
+        market entry.
       </p>
       <div className="mt-2">
         <Link
-          href="#"
+          href="#contact"
           className="inline-flex items-center gap-2 text-sm/6 font-medium text-[#876542]"
         >
           Get started
@@ -174,6 +148,11 @@ function CallToAction() {
 }
 
 export function Testimonials() {
+  // Hide testimonials section if no testimonials are available
+  if (testimonials.length === 0) {
+    return null
+  }
+
   let scrollRef = useRef<HTMLDivElement | null>(null)
   let { scrollX } = useScroll({ container: scrollRef })
   let [setReferenceWindowRef, bounds] = useMeasure()
