@@ -6,6 +6,8 @@ import { getFeaturedPosts } from '@/sanity/queries'
 import { image } from '@/sanity/image'
 import dayjs from 'dayjs'
 
+type FeaturedPost = Awaited<ReturnType<typeof getFeaturedPosts>>[0]
+
 async function FeaturedResources() {
   const featuredPosts = await getFeaturedPosts(3)
 
@@ -15,7 +17,7 @@ async function FeaturedResources() {
 
   return (
     <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
-      {featuredPosts.map((post) => (
+      {featuredPosts.map((post: FeaturedPost) => (
         <article
           key={post.slug}
           className="group relative flex flex-col rounded-2xl bg-white p-2 shadow-sm ring-1 ring-gray-900/5 transition-shadow hover:shadow-md"
