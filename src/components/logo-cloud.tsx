@@ -4,20 +4,15 @@ import Image from 'next/image'
 import { clsx } from 'clsx'
 
 const logos: Array<{ name: string; src: string; alt: string; tall?: boolean }> = [
-  { name: 'ADQ', src: '/logo-cloud/logo_ADQ.svg', alt: 'ADQ' },
-  { name: 'QWILR', src: '/logo-cloud/logo_QWILR.svg', alt: 'QWILR' },
-  { name: 'TEAMWORK', src: '/logo-cloud/logo_TEAMWORK.svg', alt: 'TEAMWORK', tall: true },
-  { name: 'XERO', src: '/logo-cloud/logo_XERO.webp', alt: 'XERO' },
-  { name: 'ADIO', src: '/logo-cloud/logo_ADIO.webp', alt: 'ADIO' },
-  { name: 'AIRTABLE', src: '/logo-cloud/logo_AIRTABLE.webp', alt: 'AIRTABLE', tall: true },
-  { name: 'CIMA', src: '/logo-cloud/logo_CIMA.webp', alt: 'CIMA' },
+  { name: 'WIO', src: '/logo-cloud/logo_WIO.jpg', alt: 'WIO' },
+  { name: 'MASDAR', src: '/logo-cloud/logo_MASDAR.png', alt: 'MASDAR' },
   { name: 'FTA Text', src: '/logo-cloud/logo_UAE_gov_dark.webp', alt: 'FTA Text', tall: true },
   { name: 'FINANCE HOUSE', src: '/logo-cloud/logo_FINANCEHOUSE.webp', alt: 'FINANCE HOUSE' },
   { name: 'DIFC', src: '/logo-cloud/logo_DIFC.webp', alt: 'DIFC' },
   { name: 'EMARATAX', src: '/logo-cloud/logo_EMARATAX.webp', alt: 'EMARATAX', tall: true },
   { name: 'DMCC', src: '/logo-cloud/logo_DMCC.webp', alt: 'DMCC' },
   { name: 'ZOHO', src: '/logo-cloud/logo_ZOHO.webp', alt: 'ZOHO' },
-  { name: 'WIO', src: '/logo-cloud/logo-WIO.webp', alt: 'WIO' },
+  
 ]
 
 export function LogoCloud({

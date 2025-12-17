@@ -17,6 +17,15 @@
   }
 }
 
+@keyframes scroll-banner {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
 .testimonial-gradient {
   background: linear-gradient(to bottom, transparent calc(7/16 * 100%), #20040A calc(7/16 * 100% + 5%), #770F25 100%);
 }
