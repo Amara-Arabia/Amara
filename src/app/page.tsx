@@ -24,16 +24,16 @@ function ScrollingBanner() {
       >
         <div className="flex items-center gap-8 px-8">
           <span className="text-base font-medium text-white sm:text-lg">
-            NEW Website Coming Soon!
+            NEW WEBSITE COMING SOON!
           </span>
           <span className="text-base font-medium text-white sm:text-lg">
-            Connect with our team for more information while we complete our Commercial Concierge platform
+            - Connect with our team while we complete our Commercial Concierge platform - 
           </span>  
           <span className="text-base font-medium text-white sm:text-lg">
-            NEW Website Coming Soon!
+          NEW WEBSITE COMING SOON!
           </span>
           <span className="text-base font-medium text-white sm:text-lg">
-            Connect with our team for more information while we complete our Commercial Concierge platform
+          - Connect with our team while we complete our Commercial Concierge platform - 
           </span>         
         </div>
       </div>
