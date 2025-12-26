@@ -52,7 +52,7 @@ export function getAppUrl(request?: { url: string } | URL | string): string {
   // Fallback for server-side without request context
   // Default to localhost for development
   return process.env.NODE_ENV === 'production'
-    ? 'https://yourdomain.com' // Should be overridden by NEXT_PUBLIC_APP_URL
+    ? 'https://amara-arabia.ae' // Should be overridden by NEXT_PUBLIC_APP_URL
     : 'http://localhost:3000'
 }
 
