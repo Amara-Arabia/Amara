@@ -3,7 +3,6 @@
 import { Button } from '@/components/button'
 import { GradientPearl } from '@/components/gradient'
 import { Link } from '@/components/link'
-import { Mark } from '@/components/logo'
 import { Field, Input, Label, Radio, RadioGroup } from '@headlessui/react'
 import { clsx } from 'clsx'
 import { useState, useEffect, useMemo, Suspense } from 'react'
@@ -18,9 +17,20 @@ function LoginForm() {
   const [authMethod, setAuthMethod] = useState<AuthMethod>('magic_link')
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [message, setMessage] = useState<AuthMessage | null>(null)
+  const [showContactEmail, setShowContactEmail] = useState<boolean>(false)
   const searchParams = useSearchParams()
   const error = searchParams.get('error') as LoginQueryParams['error'] | null
   const reason = searchParams.get('reason') ?? undefined
+
+  // Brand tokens (email-matching)
+  const BRAND = {
+    crimson: '#770F25',
+    gold: '#C6A664',
+    bg: '#F9F9F9',
+    border: '#EAEAEA',
+    footerBg: '#F4F4F4',
+    muted: '#666666',
+  }
 
   // Check if email suggests staff user (client-side check for immediate UI feedback)
   const isStaffEmail = useMemo(() => {
@@ -60,9 +70,7 @@ function LoginForm() {
       const callbackUrl = getAuthCallbackUrl()
       const { error: signInError } = await supabase.auth.signInWithOtp({
         email,
-        options: {
-          emailRedirectTo: callbackUrl,
-        },
+        options: { emailRedirectTo: callbackUrl },
       })
 
       if (signInError) {
@@ -74,10 +82,9 @@ function LoginForm() {
           text: 'Check your email for the magic link to sign in.',
         })
         setIsLoading(false)
-        // Clear email field on success
         setEmail('')
       }
-    } catch (err) {
+    } catch {
       setMessage({
         type: 'error',
         text: 'An unexpected error occurred. Please try again.',
@@ -109,7 +116,6 @@ function LoginForm() {
       })
 
       if (signInError) {
-        // Provide user-friendly error messages
         let errorMessage = signInError.message
         if (signInError.message.includes('Invalid login credentials')) {
           errorMessage = 'Invalid email or password. Please try again.'
@@ -121,16 +127,10 @@ function LoginForm() {
         setMessage({ type: 'error', text: errorMessage })
         setIsLoading(false)
       } else {
-        // Success - redirect will happen automatically via middleware
-        // But we can show a success message briefly
-        setMessage({
-          type: 'success',
-          text: 'Signing you in...',
-        })
-        // Redirect will be handled by Supabase session
+        setMessage({ type: 'success', text: 'Signing you in...' })
         window.location.href = '/dashboard'
       }
-    } catch (err) {
+    } catch {
       setMessage({
         type: 'error',
         text: 'An unexpected error occurred. Please try again.',
@@ -140,18 +140,13 @@ function LoginForm() {
   }
 
   const handleSubmit = (e: React.FormEvent) => {
-    if (authMethod === 'password') {
-      handlePasswordSignIn(e)
-    } else {
-      handleMagicLink(e)
-    }
+    if (authMethod === 'password') return handlePasswordSignIn(e)
+    return handleMagicLink(e)
   }
 
   // Reset password field when switching to magic link
   useEffect(() => {
-    if (authMethod === 'magic_link') {
-      setPassword('')
-    }
+    if (authMethod === 'magic_link') setPassword('')
   }, [authMethod])
 
   // Reset auth method to magic_link if email changes and no longer suggests staff
@@ -163,93 +158,179 @@ function LoginForm() {
   }, [canUsePassword, authMethod])
 
   return (
-    <main className="overflow-hidden bg-gray-50">
+    <main
+      className="min-h-dvh overflow-hidden"
+      style={{
+        backgroundColor: BRAND.bg,
+        fontFamily: 'Tahoma, Arial, sans-serif',
+      }}
+    >
       <GradientPearl />
+
       <div className="isolate flex min-h-dvh items-center justify-center p-6 lg:p-8">
-        <div className="w-full max-w-md rounded-xl bg-white shadow-md ring-1 ring-black/5">
-          <form onSubmit={handleSubmit} className="p-7 sm:p-11">
-            <div className="flex items-start">
-              <Link href="/" title="Home">
-                <Mark className="h-9 fill-black" />
+        {/* Outer card matches email container */}
+        <div
+          className="w-full max-w-md overflow-hidden rounded-xl bg-white shadow-sm"
+          style={{
+            border: `1px solid ${BRAND.border}`,
+          }}
+        >
+          {/* Brand header (AMARA block) */}
+          <div className="px-7 pt-7 sm:px-11 sm:pt-10">
+            <div className="flex justify-center">
+              <Link href="/" title="Home" className="inline-flex items-center gap-3">
+                <img
+                  src="/amara_flower_icon.png"
+                  alt="Amara"
+                  className="h-40 w-auto"
+                />
               </Link>
             </div>
-            <h1 className="mt-8 text-base/6 font-medium">Welcome back!</h1>
-            <p className="mt-1 text-sm/5 text-gray-600">
-              {unauthorizedError
-                ? 'Please sign in to access the dashboard.'
-                : 'Sign in to your account to continue.'}
-            </p>
+
+           
+
+            {/* Hero panel like email internal block */}
+            <div
+              className="mt-6 rounded-xl px-5 py-6 text-center"
+              style={{ backgroundColor: BRAND.gold }}
+            >
+              <div
+                style={{
+                  fontSize: 18,
+                  lineHeight: '18px',
+                  color: '#ffffff',
+                  opacity: 0.65,
+                  marginBottom: 10,
+                  fontWeight: 700,
+                }}
+              >
+                ✦
+              </div>
+
+              <div
+                style={{
+                  fontSize: 16,
+                  lineHeight: '22px',
+                  color: '#ffffff',
+                  fontWeight: 700,
+                  marginBottom: 10,
+                }}
+              >
+                {unauthorizedError ? 'Sign in required' : 'Sign In'}
+              </div>
+
+              <div
+                style={{
+                  fontSize: 12,
+                  lineHeight: '18px',
+                  color: '#ffffff',
+                  marginBottom: 0,
+                }}
+              >
+                {unauthorizedError
+                  ? 'Please sign in to access the dashboard.'
+                  : 'Enter your email address below to receive your login link.'}
+              </div>
+            </div>
+
+            {/* Messages */}
             {unauthorizedError && !message && (
-              <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200">
+              <div
+                className="mt-4 rounded-lg px-4 py-3 text-center"
+                style={{
+                  border: `1px solid ${BRAND.border}`,
+                  backgroundColor: '#fff',
+                  color: BRAND.crimson,
+                  fontSize: 12,
+                  lineHeight: '18px',
+                }}
+              >
                 Unauthorized access. Please sign in to continue.
               </div>
             )}
+
             {message && (
               <div
-                className={clsx(
-                  'mt-4 rounded-lg p-3 text-sm ring-1',
-                  message.type === 'success'
-                    ? 'bg-green-50 text-green-800 ring-green-200'
-                    : 'bg-red-50 text-red-800 ring-red-200'
-                )}
+                className="mt-4 rounded-lg px-4 py-3 text-center"
+                style={{
+                  border: `1px solid ${BRAND.border}`,
+                  backgroundColor: message.type === 'success' ? '#ffffff' : '#ffffff',
+                  color: message.type === 'success' ? BRAND.crimson : BRAND.crimson,
+                  fontSize: 12,
+                  lineHeight: '18px',
+                }}
               >
                 {message.text}
               </div>
             )}
+          </div>
 
+          <form onSubmit={handleSubmit} className="px-7 pb-6 pt-6 sm:px-11">
             {/* Auth Method Selection - Only show if password is available */}
             {canUsePassword && (
-              <div className="mt-8">
-                <Label className="text-sm/5 font-medium mb-3 block">
+              <div className="mt-1">
+                <Label
+                  className="block text-center"
+                  style={{ fontSize: 10, lineHeight: '14px', letterSpacing: '0.2em', color: '#999999', fontWeight: 700, textTransform: 'uppercase' }}
+                >
                   Sign in method
                 </Label>
+
                 <RadioGroup
                   value={authMethod}
                   onChange={(value) => setAuthMethod(value as AuthMethod)}
-                  className="flex gap-4"
+                  className="mt-3 flex justify-center gap-6"
                 >
                   <Radio
                     value="magic_link"
                     className={clsx(
-                      'flex items-center gap-2 cursor-pointer',
-                      'data-checked:font-medium',
+                      'flex items-center gap-2 cursor-pointer select-none',
                       'disabled:opacity-50 disabled:cursor-not-allowed'
                     )}
                     disabled={isLoading}
                   >
                     <div
-                      className={clsx(
-                        'h-4 w-4 rounded-full border-2 border-gray-300',
-                        'data-checked:border-black data-checked:bg-black',
-                        'data-checked:ring-2 data-checked:ring-black/20'
-                      )}
+                      className={clsx('h-4 w-4 rounded-full border-2')}
+                      style={{
+                        borderColor: authMethod === 'magic_link' ? BRAND.crimson : '#D1D5DB',
+                        backgroundColor: authMethod === 'magic_link' ? BRAND.crimson : 'transparent',
+                        boxShadow: authMethod === 'magic_link' ? `0 0 0 4px rgba(119,15,37,0.12)` : 'none',
+                      }}
                     />
-                    <span className="text-sm">Magic Link</span>
+                    <span style={{ fontSize: 12, lineHeight: '18px', color: BRAND.crimson, fontWeight: authMethod === 'magic_link' ? 700 : 400 }}>
+                      Magic Link
+                    </span>
                   </Radio>
+
                   <Radio
                     value="password"
                     className={clsx(
-                      'flex items-center gap-2 cursor-pointer',
-                      'data-checked:font-medium',
+                      'flex items-center gap-2 cursor-pointer select-none',
                       'disabled:opacity-50 disabled:cursor-not-allowed'
                     )}
                     disabled={isLoading}
                   >
                     <div
-                      className={clsx(
-                        'h-4 w-4 rounded-full border-2 border-gray-300',
-                        'data-checked:border-black data-checked:bg-black',
-                        'data-checked:ring-2 data-checked:ring-black/20'
-                      )}
+                      className={clsx('h-4 w-4 rounded-full border-2')}
+                      style={{
+                        borderColor: authMethod === 'password' ? BRAND.crimson : '#D1D5DB',
+                        backgroundColor: authMethod === 'password' ? BRAND.crimson : 'transparent',
+                        boxShadow: authMethod === 'password' ? `0 0 0 4px rgba(119,15,37,0.12)` : 'none',
+                      }}
                     />
-                    <span className="text-sm">Password</span>
+                    <span style={{ fontSize: 12, lineHeight: '18px', color: BRAND.crimson, fontWeight: authMethod === 'password' ? 700 : 400 }}>
+                      Password
+                    </span>
                   </Radio>
                 </RadioGroup>
               </div>
             )}
 
-            <Field className="mt-8 space-y-3">
-              <Label className="text-sm/5 font-medium">Email</Label>
+            <Field className="mt-6 space-y-2">
+              <Label style={{ fontSize: 10, lineHeight: '14px', color: '#999999', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.2em' }}>
+                Email
+              </Label>
+
               <Input
                 required
                 autoFocus
@@ -259,18 +340,26 @@ function LoginForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading}
                 className={clsx(
-                  'block w-full rounded-lg border border-transparent shadow-sm ring-1 ring-black/10',
-                  'px-[calc(--spacing(2)-1px)] py-[calc(--spacing(1.5)-1px)] text-base/6 sm:text-sm/6',
-                  'data-focus:outline-2 data-focus:-outline-offset-1 data-focus:outline-black',
+                  'block w-full rounded-lg bg-white px-3 py-2 outline-none',
                   'disabled:opacity-50 disabled:cursor-not-allowed'
                 )}
+                style={{
+                  border: `1px solid ${BRAND.border}`,
+                  fontFamily: 'Tahoma, Arial, sans-serif',
+                  fontSize: 12,
+                  lineHeight: '18px',
+                  color: BRAND.crimson,
+                }}
               />
             </Field>
 
             {/* Password Field - Only show for password auth method */}
             {authMethod === 'password' && (
-              <Field className="mt-6 space-y-3">
-                <Label className="text-sm/5 font-medium">Password</Label>
+              <Field className="mt-4 space-y-2">
+                <Label style={{ fontSize: 10, lineHeight: '14px', color: '#999999', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.2em' }}>
+                  Password
+                </Label>
+
                 <Input
                   required
                   type="password"
@@ -279,17 +368,38 @@ function LoginForm() {
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={isLoading}
                   className={clsx(
-                    'block w-full rounded-lg border border-transparent shadow-sm ring-1 ring-black/10',
-                    'px-[calc(--spacing(2)-1px)] py-[calc(--spacing(1.5)-1px)] text-base/6 sm:text-sm/6',
-                    'data-focus:outline-2 data-focus:-outline-offset-1 data-focus:outline-black',
+                    'block w-full rounded-lg bg-white px-3 py-2 outline-none',
                     'disabled:opacity-50 disabled:cursor-not-allowed'
                   )}
+                  style={{
+                    border: `1px solid ${BRAND.border}`,
+                    fontFamily: 'Tahoma, Arial, sans-serif',
+                    fontSize: 12,
+                    lineHeight: '18px',
+                    color: BRAND.crimson,
+                  }}
                 />
               </Field>
             )}
 
             <div className="mt-8">
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              {/* Make the primary action resemble email CTA */}
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={isLoading}
+                style={{
+                  borderRadius: 999,
+                  backgroundColor: BRAND.crimson,
+                  color: '#ffffff',
+                  fontFamily: 'Tahoma, Arial, sans-serif',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.1em',
+                  paddingTop: 12,
+                  paddingBottom: 12,
+                }}
+              >
                 {isLoading
                   ? authMethod === 'password'
                     ? 'Signing in...'
@@ -300,11 +410,46 @@ function LoginForm() {
               </Button>
             </div>
           </form>
-          <div className="m-1.5 rounded-lg bg-gray-50 py-4 text-center text-sm/5 ring-1 ring-black/5">
-            Not a member?{' '}
-            <Link href="#" className="font-medium hover:text-gray-600">
-              Contact us to get started
-            </Link>
+
+          {/* Footer strip like email */}
+          <div
+            className="px-6 py-4 text-center"
+            style={{
+              backgroundColor: BRAND.footerBg,
+              borderTop: `1px solid ${BRAND.border}`,
+            }}
+          >
+            <div style={{ fontSize: 11, lineHeight: '16px', color: '#999999' }}>
+              {showContactEmail ? (
+                <>
+                  Request access from:{' '}
+                  <Link
+                    href="mailto:support@amara-arabia.ae"
+                    className="font-semibold"
+                    style={{ color: BRAND.crimson }}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    support@amara-arabia.ae
+                  </Link>
+                </>
+              ) : (
+                <>
+                  Not a member?{' '}
+                  <Link
+                    href="#"
+                    className="font-semibold"
+                    style={{ color: BRAND.crimson }}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      setShowContactEmail(true)
+                    }}
+                  >
+                    Contact us to get started
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -314,22 +459,59 @@ function LoginForm() {
 
 export default function Login() {
   return (
-    <Suspense fallback={
-      <main className="overflow-hidden bg-gray-50">
-        <GradientPearl />
-        <div className="isolate flex min-h-dvh items-center justify-center p-6 lg:p-8">
-          <div className="w-full max-w-md rounded-xl bg-white shadow-md ring-1 ring-black/5 p-7 sm:p-11">
-            <div className="flex items-start">
-              <Link href="/" title="Home">
-                <Mark className="h-9 fill-black" />
-              </Link>
+    <Suspense
+      fallback={
+        <main
+          className="min-h-dvh overflow-hidden"
+          style={{ backgroundColor: '#F9F9F9', fontFamily: 'Tahoma, Arial, sans-serif' }}
+        >
+          <GradientPearl />
+          <div className="isolate flex min-h-dvh items-center justify-center p-6 lg:p-8">
+            <div
+              className="w-full max-w-md overflow-hidden rounded-xl bg-white shadow-sm"
+              style={{ border: '1px solid #EAEAEA' }}
+            >
+              <div className="px-7 pt-7 sm:px-11 sm:pt-10">
+                <div className="flex justify-center">
+                  <Link href="/" title="Home">
+                    <img
+                      src="/amara_flower_icon.png"
+                      alt="Amara"
+                      className="h-20 w-auto"
+                    />
+                  </Link>
+                </div>
+                <div className="mt-6 rounded-xl px-5 py-6 text-center" style={{ backgroundColor: '#C6A664' }}>
+                  <div style={{ fontSize: 16, lineHeight: '22px', color: '#fff', fontWeight: 700 }}>
+                    Loading…
+                  </div>
+                  <div style={{ fontSize: 12, lineHeight: '18px', color: '#fff', marginTop: 6 }}>
+                    Please wait.
+                  </div>
+                </div>
+              </div>
+
+              <div className="px-7 pb-6 pt-6 sm:px-11">
+                <div
+                  className="h-10 w-full rounded-lg"
+                  style={{ border: '1px solid #EAEAEA', backgroundColor: '#fff' }}
+                />
+                <div className="mt-4 h-10 w-full rounded-lg" style={{ backgroundColor: '#770F25', opacity: 0.2 }} />
+              </div>
+
+              <div
+                className="px-6 py-4 text-center"
+                style={{ backgroundColor: '#F4F4F4', borderTop: '1px solid #EAEAEA' }}
+              >
+                <div style={{ fontSize: 11, lineHeight: '16px', color: '#999999' }}>
+                  © 2025 Johansen Holdings Limited t/a Amara · Abu Dhabi, United Arab Emirates
+                </div>
+              </div>
             </div>
-            <h1 className="mt-8 text-base/6 font-medium">Welcome back!</h1>
-            <p className="mt-1 text-sm/5 text-gray-600">Loading...</p>
           </div>
-        </div>
-      </main>
-    }>
+        </main>
+      }
+    >
       <LoginForm />
     </Suspense>
   )

@@ -742,10 +742,10 @@ function ContactInfo() {
     <div className="text-sm/6 text-gray-950">
       <p className="font-medium">Email:</p>
       <Link
-        href="mailto:eben@amara-arabia.com"
+        href="mailto:info@amara-arabia.com"
         className="text-gray-950 data-hover:text-gray-950/75"
       >
-        eben@amara-arabia.com
+        info@amara-arabia.com
       </Link>
     </div>
   )
