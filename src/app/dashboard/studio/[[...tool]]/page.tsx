@@ -9,12 +9,16 @@
 
 import { NextStudio } from 'next-sanity/studio'
 import config from '../../../../../sanity.config'
+import { requireAuth } from '@/lib/auth'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export { metadata, viewport } from 'next-sanity/studio'
 
-export default function StudioPage() {
+export default async function StudioPage() {
+  // Ensure user is authenticated
+  await requireAuth()
+
   return <NextStudio config={config} />
 }
 
